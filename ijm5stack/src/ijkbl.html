@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="license" content="ijkbl.html ver1.4: MIT License (c) Michio Ono">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>IchigoJam 1.4 Keyboard</title>
+  <style>
+    @font-face {
+      font-family: 'IchigoJam-1.4';
+      src: url('Ichigojam-for-Display-1.4.ttf') format('truetype');
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #d1d5db;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    #wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      padding: 4px;
+      gap: 3px;
+    }
+    .bar {
+      display: flex;
+      gap: 3px;
+      flex: none;
+      height: 30px;
+    }
+    .main {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      gap: 4px;
+    }
+    .keybox {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 3px;
+      min-width: 0;
+    }
+    .krow {
+      display: flex;
+      flex: 1;
+      gap: 3px;
+      justify-content: center;
+      min-height: 0;
+    }
+    .ctrlbox {
+      display: flex;
+      flex-direction: column;
+      width: 14%;
+      min-width: 58px;
+      gap: 3px;
+    }
+    .arrrow {
+      display: flex;
+      gap: 3px;
+      flex: 1;
+      min-height: 0;
+    }
+    button {
+      font-family: 'IchigoJam-1.4', ui-monospace, monospace;
+      border: 1px solid #468db3;
+      background-color: #f8f8ff;
+      color: #111827;
+      border-radius: 6px;
+      padding: 0 2px;
+      font-size: 16px;
+      text-align: center;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    button:active {
+      background-color: #dbeafe;
+    }
+    .ijFcSw, .ijFunc, .ijSpec {
+      font-family: -apple-system, BlinkMacSystemFont, 'IchigoJam-1.4', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      flex: 1;
+      height: 100%;
+    }
+    .ijFcSw { flex: 0 0 auto; min-width: 34px; padding: 0 6px; }
+    .ijFcSw.chg { background-color: #2563eb; color: #fff; border-color: #1d4ed8; font-size: 11px; }
+    .ijkey { flex: 1; max-width: 10%; height: 100%; }
+    .ijSwitch { flex: 1.3; max-width: 14%; font-size: 12px; height: 100%; background-color: #e5e7eb; }
+    .ijSpace { flex: 3; max-width: 34%; font-size: 12px; height: 100%; }
+    .ijDelKey { flex: 1; font-size: 12px; }
+    .ijRetKey { flex: 2; font-size: 11px; }
+    .ijArrWKey { flex: 1; font-size: 14px; }
+    .ijArrNKey { flex: 1; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <div id="funcAria" class="bar"></div>
+    <div id="SpecAria" class="bar"></div>
+    <div class="main">
+      <div id="keyAria" class="keybox"></div>
+      <div id="ctrlAria" class="ctrlbox"></div>
+    </div>
+  </div>
+  <script>
+    var ijcmdNum = 0;
+    var keyNum = 0;
+    var UpLowNum = 0;
+    var CharNum = 2;
+    var KataNum = 5;
+    var keyDownMode = 0;
+    var kanaMode = 0;
+    var insMode = 1;
+
+    var ijcmds = [
+      ["CLS", "LOAD 0", "SAVE 0", "LIST", "RUN"],
+      ["NEW", "LED 1", "LED 0", "M5.DISP 2", "M5.DISP 3"],
+      ["VIDEO 1", "VIDEO 0", "FILES"]
+    ];
+
+    var keys = [
+      [
+        ['1','2','3','4','5','6','7','8','9','0'],
+        ['Q','W','E','R','T','Y','U','I','O','P'],
+        ['A','S','D','F','G','H','J','K','L'],
+        ['Z','X','C','V','B','N','M'],
+        ['Lower_key','CALC_key','Space_Bar','Char_key','Kana_key']
+      ],
+      [
+        ['1','2','3','4','5','6','7','8','9','0'],
+        ['q','w','e','r','t','y','u','i','o','p'],
+        ['a','s','d','f','g','h','j','k','l'],
+        ['z','x','c','v','b','n','m'],
+        ['Upper_key','CALC_key','Space_Bar','Char_key','Kana_key']
+      ],
+      [
+        ['!','"','#','$','%','&',"'",'(',')'],
+        ['+','-','*','/','=',',','.',';',':'],
+        ['<','>','[',']','{','}','\\','^'],
+        ['?','@','_','`','|','~','ſ'],
+        ['ABC_key','Space_Bar','Char_key','Kana_key']
+      ],
+      [
+        ['Ā','ā','Ă','ă','Ą','ą','Ć','ć'],
+        ['Ĉ','ĉ','Ċ','ċ','Č','č','Ď','ď'],
+        ['Đ','đ','Ē','ē','Ĕ','ĕ','Ė','ė'],
+        ['Ę','ę','Ě','ě','Ĝ','ĝ','Ğ','ğ'],
+        ['ABC_key','CALC_key','Space_Bar','Char_key','Kana_key']
+      ],
+      [
+        ['ƀ','Ɓ','Ƃ','ƃ','Ƅ','ƅ','Ɔ','Ƈ'],
+        ['ƈ','Ɖ','Ɗ','Ƌ','ƌ','ƍ','Ǝ','Ə'],
+        ['Ɛ','Ƒ','ƒ','Ɠ','Ɣ','ƕ','Ɩ','Ɨ'],
+        ['Ƙ','ƙ','ƚ','ƛ','Ɯ','Ɲ','ƞ','Ɵ'],
+        ['ABC_key','CALC_key','Space_Bar','Char_key','Kana_key']
+      ],
+      [
+        ['Ǡ','ǡ','Ǣ','ǣ','Ǥ','ǥ','Ǧ','ǧ'],
+        ['Ǩ','ǩ','Ǫ','ǫ','Ǭ','ǭ','Ǯ','ǯ'],
+        ['ǰ','Ǳ','ǲ','ǳ','Ǵ','ǵ','Ƕ','Ƿ'],
+        ['Ǹ','ǹ','Ǻ','ǻ','Ǽ','ǽ','Ǿ','ǿ'],
+        ['ABC_key','CALC_key','Space_Bar','Char_key','Kana_key']
+      ],
+      [
+        ['1','2','3','4','5','6','7','8','9','0'],
+        ['Ʊ','Ʋ','Ƴ','ƴ','Ƶ','ƶ','Ʒ','Ƹ','ƹ','ƺ'],
+        ['ƻ','Ƽ','ƽ','ƾ','ƿ','ǀ','ǁ','ǂ','ǃ','Ǆ'],
+        ['ǅ','ǆ','Ǉ','ǈ','ǉ','Ǌ','ǋ','ǌ','Ǎ','ǎ'],
+        ['ABC_key','CALC_key','Space_Bar','Char_key','Kana_key']
+      ],
+      [
+        ['Ǐ','ǐ','Ǒ','ǒ','Ǔ','ǔ','Ǖ','ǖ','Ƣ','ƣ'],
+        ['Ǘ','ǘ','Ǚ','ǚ','Ǜ','ǜ','Ʀ','ǝ','Ǟ','ǟ'],
+        ['Ƨ','ƨ','Ʃ','ƪ','ƫ','Ƭ','ƭ','Ʈ','Ư'],
+        ['ư','Ơ','ơ','Ƥ','ƥ'],
+        ['ABC_key','CALC_key','Space_Bar','Char_key','Kana_key']
+      ]
+    ];
+
+    function fitVP() {
+      var w = document.getElementById('wrap');
+      if (window.visualViewport) {
+        w.style.height = window.visualViewport.height + 'px';
+      }
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', fitVP);
+      fitVP();
+    }
+
+    function toRoot() { location.href = '/'; }
+
+    function chgKeyMode() {
+      keyDownMode = keyDownMode === 0 ? 1 : 0;
+      renderAll();
+    }
+    function chgKanaMode() {
+      kanaMode = kanaMode === 0 ? 1 : 0;
+      setSpec();
+    }
+    function chgInsMode() {
+      insMode = insMode === 0 ? 1 : 0;
+      setSpec();
+    }
+
+    function sendCmd(cmd) {
+      fetch('/ijcmd/' + encodeURIComponent(cmd)).catch(function(){});
+    }
+    function sendCode(code) {
+      var prefix = (keyDownMode && code >= 28 && code <= 32) ? '/ijctr/' : '/ijkey/';
+      fetch(prefix + code).catch(function(){});
+    }
+    function sendChar(ch) {
+      sendCode(ch.charCodeAt(0));
+    }
+
+    function chgCmd(n) {
+      ijcmdNum = (ijcmdNum + n + ijcmds.length) % ijcmds.length;
+      setfnc();
+    }
+    function chgKey(n) {
+      if (n < 0) n = UpLowNum;
+      if (n < 2) UpLowNum = n;
+      if (n >= 3 && n <= 5) {
+        CharNum = n;
+        if (n === 5) CharNum = 2;
+      }
+      if (n >= 6 && n <= 7) {
+        KataNum = n;
+        if (n === 7) KataNum = 5;
+      }
+      keyNum = n;
+      setkbd();
+    }
+
+    function mkBtn(cls, label, fn, bg) {
+      var b = document.createElement('button');
+      b.className = cls;
+      b.textContent = label;
+      if (bg) b.style.backgroundColor = bg;
+      b.addEventListener('click', fn);
+      return b;
+    }
+
+    function setfnc() {
+      var el = document.getElementById('funcAria');
+      el.innerHTML = '';
+      el.appendChild(mkBtn('ijFcSw', '🎮', chgKeyMode, keyDownMode ? '#DDEEDD' : ''));
+      el.appendChild(mkBtn('ijFcSw chg', 'WebKB', toRoot, ''));
+      el.appendChild(mkBtn('ijFcSw', '<', function(){ chgCmd(-1); }, ''));
+      var list = ijcmds[ijcmdNum];
+      for (var i = 0; i < list.length; i++) {
+        (function(c){
+          el.appendChild(mkBtn('ijFunc', c, function(){ sendCmd(c); }, ''));
+        })(list[i]);
+      }
+      el.appendChild(mkBtn('ijFcSw', '>', function(){ chgCmd(1); }, ''));
+    }
+
+    function setSpec() {
+      var el = document.getElementById('SpecAria');
+      el.innerHTML = '';
+      el.appendChild(mkBtn('ijSpec', 'ESC', function(){ sendCode(27); }, ''));
+      el.appendChild(mkBtn('ijSpec', 'Home', function(){ sendCode(18); }, ''));
+      el.appendChild(mkBtn('ijSpec', 'End', function(){ sendCode(23); }, ''));
+      el.appendChild(mkBtn('ijSpec', 'PgUp', function(){ sendCode(19); }, ''));
+      el.appendChild(mkBtn('ijSpec', 'PgDn', function(){ sendCode(20); }, ''));
+      el.appendChild(mkBtn('ijSpec', 'Ins', function(){ chgInsMode(); sendCode(17); }, insMode ? '#FFFFDD' : ''));
+      el.appendChild(mkBtn('ijSpec', 'カナ', function(){ chgKanaMode(); sendCode(15); }, kanaMode ? '#FFAAAA' : ''));
+    }
+
+    function setkbd() {
+      var el = document.getElementById('keyAria');
+      el.innerHTML = '';
+      var layout = keys[keyNum];
+      for (var j = 0; j < layout.length; j++) {
+        var row = document.createElement('div');
+        row.className = 'krow';
+        var d = layout[j];
+        for (var i = 0; i < d.length; i++) {
+          var k = d[i];
+          if (k === 'Lower_key') row.appendChild(mkBtn('ijSwitch', 'A>a', function(){ chgKey(1); }, ''));
+          else if (k === 'Upper_key') row.appendChild(mkBtn('ijSwitch', 'a>A', function(){ chgKey(0); }, ''));
+          else if (k === 'CALC_key') row.appendChild(mkBtn('ijSwitch', '+*=', function(){ chgKey(2); }, ''));
+          else if (k === 'ABC_key') row.appendChild(mkBtn('ijSwitch', 'ABC', function(){ chgKey(-1); }, ''));
+          else if (k === 'Char_key') row.appendChild(mkBtn('ijSwitch', 'C' + String(CharNum - 1), function(){ chgKey(CharNum + 1); }, ''));
+          else if (k === 'Kana_key') row.appendChild(mkBtn('ijSwitch', 'K' + String(KataNum - 4), function(){ chgKey(KataNum + 1); }, ''));
+          else if (k === 'Space_Bar') row.appendChild(mkBtn('ijSpace', 'SPACE', function(){ sendCode(32); }, keyDownMode ? '#DDEEDD' : ''));
+          else {
+            (function(ch){
+              row.appendChild(mkBtn('ijkey', ch, function(){ sendChar(ch); }, ''));
+            })(k);
+          }
+        }
+        el.appendChild(row);
+      }
+    }
+
+    function setCtrl() {
+      var el = document.getElementById('ctrlAria');
+      el.innerHTML = '';
+      el.appendChild(mkBtn('ijDelKey', 'DEL', function(){ sendCode(8); }, ''));
+      el.appendChild(mkBtn('ijRetKey', 'RETURN', function(){ sendCode(10); }, ''));
+      el.appendChild(mkBtn('ijArrWKey', 'Ǣ', function(){ sendCode(30); }, keyDownMode ? '#DDEEDD' : ''));
+      var ar = document.createElement('div');
+      ar.className = 'arrrow';
+      ar.appendChild(mkBtn('ijArrNKey', 'Ǡ', function(){ sendCode(28); }, keyDownMode ? '#DDEEDD' : ''));
+      ar.appendChild(mkBtn('ijArrNKey', 'ǡ', function(){ sendCode(29); }, keyDownMode ? '#DDEEDD' : ''));
+      el.appendChild(ar);
+      el.appendChild(mkBtn('ijArrWKey', 'ǣ', function(){ sendCode(31); }, keyDownMode ? '#DDEEDD' : ''));
+    }
+
+    function renderAll() {
+      setfnc();
+      setSpec();
+      setkbd();
+      setCtrl();
+    }
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+</body>
+</html>

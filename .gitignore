@@ -1,0 +1,7 @@
+.DS_Store
+._*
+ijm5stack/build/
+ijm5stack/.pio/
+*.bin
+*.elf
+*.map
