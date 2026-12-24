@@ -297,6 +297,7 @@ static LGFX_ExtILI9341 g_ext_lcd;
 static M5Canvas g_canvas(&IJ_DISPLAY);
 static uint8_t g_prev_vram[32 * 24];
 static uint16_t g_prev_vram_w[32 * 24];
+static uint8_t g_prev_vram_attr[32 * 24];
 static uint8_t g_prev_pcg[32 * 8];
 static int g_prev_cx = -1;
 static int g_prev_cy = -1;
@@ -506,6 +507,7 @@ extern "C" {
   void ij_cardkb_loop(void);
   const uint8_t* ij_get_vram(void);
   const uint16_t* ij_get_vram_w(void);
+  const uint8_t* ij_get_vram_attr(void);
   int ij_get_cursor_x(void);
   int ij_get_cursor_y(void);
   int ij_get_cursor_flg(void);
@@ -929,6 +931,7 @@ void loop() {
   s_last_draw_ms = draw_now_ms;
   const uint8_t* v = ij_get_vram();
   const uint16_t* vw = ij_get_vram_w();
+  const uint8_t* vattr = ij_get_vram_attr();
   if (v) {
     int sw = ij_get_screen_w();
     int sh = ij_get_screen_h();
@@ -952,7 +955,8 @@ void loop() {
     uint32_t gj_seq = gj_active ? ij_gj_get_dirty_seq() : 0;
     uint32_t gj_ui_seq = ij_gj_get_ui_seq();
     bool vram_w_changed = (vw != NULL) && (memcmp(g_prev_vram_w, vw, (size_t)(sw * sh) * sizeof(uint16_t)) != 0);
-    if (memcmp(g_prev_vram, v, (size_t)(sw * sh)) != 0 || vram_w_changed || pcg_changed ||
+    bool vram_attr_changed = (vattr != NULL) && (memcmp(g_prev_vram_attr, vattr, (size_t)(sw * sh)) != 0);
+    if (memcmp(g_prev_vram, v, (size_t)(sw * sh)) != 0 || vram_w_changed || vram_attr_changed || pcg_changed ||
         gj_active != g_prev_gj_active || (gj_active && gj_seq != g_prev_gj_seq) ||
         gj_ui_seq != g_prev_gj_ui_seq || g_force_ui_redraw ||
         cx != g_prev_cx || cy != g_prev_cy || blink != g_prev_blink ||
@@ -968,6 +972,7 @@ void loop() {
       g_force_ui_redraw = false;
       memcpy(g_prev_vram, v, (size_t)(sw * sh));
       if (vw) memcpy(g_prev_vram_w, vw, (size_t)(sw * sh) * sizeof(uint16_t));
+      if (vattr) memcpy(g_prev_vram_attr, vattr, (size_t)(sw * sh));
       if (pcg_ram && pcg_bytes > 0) memcpy(g_prev_pcg, pcg_ram, (size_t)pcg_bytes);
       g_prev_cx = cx;
       g_prev_cy = cy;
@@ -1141,6 +1146,8 @@ void loop() {
       g_canvas.fillSprite(bg);
       g_canvas.startWrite();
       for (int y = 0; y < sh; y++) {
+        bool in_quote = false;
+        bool in_rem = false;
         for (int x = 0; x < sw; x++) {
           int idx = y * sw + x;
           uint16_t wch = (v[idx] == 0xFE && vw) ? vw[idx] : v[idx];
@@ -1151,9 +1158,19 @@ void loop() {
             g_canvas.fillRect(px0, py0, 16, 16, fg);
           }
           uint16_t c = is_cur ? bg : fg;
-          if (mj_jp_is_jp_code(wch)) {
+          bool is_quote_delim = false;
+          if (!in_rem && v[idx] == '"') {
+            in_quote = !in_quote;
+            is_quote_delim = true;
+          } else if (!in_quote && !in_rem && v[idx] == '\'') {
+            in_rem = true;
+          }
+          bool use_multi_ascii = (vattr && vattr[idx] == 1) || (in_quote && !is_quote_delim) || in_rem;
+          if ((v[idx] == 0xFE && mj_jp_is_jp_code(wch)) ||
+              (use_multi_ascii && ((v[idx] >= 0x20 && v[idx] <= 0x7E) || (v[idx] >= 0xA1 && v[idx] <= 0xDF)))) {
             uint16_t rows16[16];
-            mj_jp_render_16x16(wch, rows16, font_mode);
+            uint16_t rcode = (v[idx] == 0xFE) ? wch : mj_ijkana_to_ucs(v[idx]);
+            mj_jp_render_16x16(rcode, rows16, font_mode);
             for (int row = 0; row < 16; row++) {
               uint16_t bits = rows16[row];
               if (!bits) continue;

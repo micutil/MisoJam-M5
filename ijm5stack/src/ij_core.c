@@ -37,6 +37,10 @@ const uint16_t* ij_get_vram_w(void) {
   return g_vram_w;
 }
 
+const uint8_t* ij_get_vram_attr(void) {
+  return g_vram_attr;
+}
+
 void ij_set_ime_mode(int mode) {
   mj_ime_set_mode(mode);
 }

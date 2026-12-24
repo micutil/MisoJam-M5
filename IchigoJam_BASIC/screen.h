@@ -80,6 +80,8 @@ static void psg_tick();
 //uint8* vram = (uint8*)RAM_VRAM;
 uint8* vram; // -> video_init() へ vram = (uint8*)RAM_VRAM;
 uint16 g_vram_w[SIZE_RAM_VRAM];
+uint8 g_vram_attr[SIZE_RAM_VRAM];
+uint8 g_screen_attr_mode = 0;
 
 const uint8 *pvram;
 //uint8 offsety;
@@ -298,7 +300,7 @@ INLINE void screen_clear() {
 	vram = (uint8*)RAM_VRAM;
 	_g.cursorx = _g.cursory = 0;
 	memclear4(vram, SCREEN_W * SCREEN_H);
-	for (int i = 0; i < SCREEN_W * SCREEN_H; i++) g_vram_w[i] = 0;
+	for (int i = 0; i < SCREEN_W * SCREEN_H; i++) { g_vram_w[i] = 0; g_vram_attr[i] = 0; }
 //	if (_g.uartmode == 2) {
 //	if (_g.uartmode & 2) { // 1.2b62
 	if ((_g.uartmode_txd & 3) == 2) { // 1.3b2
@@ -322,8 +324,8 @@ void screen_scroll(int n) {
 			*/
 			memcpy4(vram, vram + SCREEN_W, SCREEN_W * (SCREEN_H - 1)); // ok
 			memclear4(vram + (SCREEN_H - 1) * SCREEN_W, SCREEN_W);
-			for (int i = 0; i < SCREEN_W * (SCREEN_H - 1); i++) g_vram_w[i] = g_vram_w[i + SCREEN_W];
-			for (int i = (SCREEN_H - 1) * SCREEN_W; i < SCREEN_W * SCREEN_H; i++) g_vram_w[i] = 0;
+			for (int i = 0; i < SCREEN_W * (SCREEN_H - 1); i++) { g_vram_w[i] = g_vram_w[i + SCREEN_W]; g_vram_attr[i] = g_vram_attr[i + SCREEN_W]; }
+			for (int i = (SCREEN_H - 1) * SCREEN_W; i < SCREEN_W * SCREEN_H; i++) { g_vram_w[i] = 0; g_vram_attr[i] = 0; }
 			break;
 		case 1:
 			n = 29;
@@ -332,11 +334,13 @@ void screen_scroll(int n) {
 				for (int j = 0; j < SCREEN_H; j++) {
 					vram[j * SCREEN_W + (i + 1)] = vram[j * SCREEN_W + i];
 					g_vram_w[j * SCREEN_W + (i + 1)] = g_vram_w[j * SCREEN_W + i];
+					g_vram_attr[j * SCREEN_W + (i + 1)] = g_vram_attr[j * SCREEN_W + i];
 				}
 			}
 			for (int j = 0; j < SCREEN_H; j++) {
 				vram[j * SCREEN_W] = 0;
 				g_vram_w[j * SCREEN_W] = 0;
+				g_vram_attr[j * SCREEN_W] = 0;
 			}
 			break;
 		case 2:
@@ -344,11 +348,13 @@ void screen_scroll(int n) {
 		case 31: // DOWN
 			for (int i = SCREEN_H - 2; i >= 0; i--) {
 				memcpy4(vram + (i + 1) * SCREEN_W, vram + i * SCREEN_W, SCREEN_W);
-				for (int j = 0; j < SCREEN_W; j++)
+				for (int j = 0; j < SCREEN_W; j++) {
 					g_vram_w[(i + 1) * SCREEN_W + j] = g_vram_w[i * SCREEN_W + j];
+					g_vram_attr[(i + 1) * SCREEN_W + j] = g_vram_attr[i * SCREEN_W + j];
+				}
 			}
 			memclear4(vram, SCREEN_W);
-			for (int j = 0; j < SCREEN_W; j++) g_vram_w[j] = 0;
+			for (int j = 0; j < SCREEN_W; j++) { g_vram_w[j] = 0; g_vram_attr[j] = 0; }
 			break;
 		case 3:
 			n = 28;
@@ -357,11 +363,13 @@ void screen_scroll(int n) {
 				for (int j = 0; j < SCREEN_H; j++) {
 					vram[j * SCREEN_W + (i - 1)] = vram[j * SCREEN_W + i];
 					g_vram_w[j * SCREEN_W + (i - 1)] = g_vram_w[j * SCREEN_W + i];
+					g_vram_attr[j * SCREEN_W + (i - 1)] = g_vram_attr[j * SCREEN_W + i];
 				}
 			}
 			for (int j = 0; j < SCREEN_H; j++) {
 				vram[j * SCREEN_W + (SCREEN_W - 1)] = 0;
 				g_vram_w[j * SCREEN_W + (SCREEN_W - 1)] = 0;
+				g_vram_attr[j * SCREEN_W + (SCREEN_W - 1)] = 0;
 			}
 			break;
 		default:
@@ -459,11 +467,11 @@ static void insertLine(int cxlast) {
 	for (int i = SCREEN_H - 1; i > h; i--) {
 		memcpy4(v + i * SCREEN_W, v + (i - 1) * SCREEN_W, SCREEN_W);
 		for (int j = 0; j < SCREEN_W; j++)
-			g_vram_w[i * SCREEN_W + j] = g_vram_w[(i - 1) * SCREEN_W + j];
+			{ g_vram_w[i * SCREEN_W + j] = g_vram_w[(i - 1) * SCREEN_W + j]; g_vram_attr[i * SCREEN_W + j] = g_vram_attr[(i - 1) * SCREEN_W + j]; }
 	}
 	if (h < SCREEN_H) { // 1.2b33
 		memclear4(v + h * SCREEN_W, SCREEN_W);
-		for (int j = 0; j < SCREEN_W; j++) g_vram_w[h * SCREEN_W + j] = 0;
+		for (int j = 0; j < SCREEN_W; j++) { g_vram_w[h * SCREEN_W + j] = 0; g_vram_attr[h * SCREEN_W + j] = 0; }
 	}
 }
 /*
@@ -561,18 +569,20 @@ static void screen_putc_internal(char c, int raw_byte) {
 				for (int i = SCREEN_W; i <= now; i++) {
 					vram[i - SCREEN_W] = vram[i];
 					g_vram_w[i - SCREEN_W] = g_vram_w[i];
+					g_vram_attr[i - SCREEN_W] = g_vram_attr[i];
 				}
 				memclear(vram + now - SCREEN_W, n);
-				for (int i = 0; i < n; i++) g_vram_w[now - SCREEN_W + i] = 0;
+				for (int i = 0; i < n; i++) { g_vram_w[now - SCREEN_W + i] = 0; g_vram_attr[now - SCREEN_W + i] = 0; }
 				while (last >= now) {
 					vram[now - _g.cursorx] = vram[now];
 					g_vram_w[now - _g.cursorx] = g_vram_w[now];
+					g_vram_attr[now - _g.cursorx] = g_vram_attr[now];
 					now++;
 				}
 				last = (now - _g.cursorx) % SCREEN_W;
 				if (last) {
 					memclear(vram + now - _g.cursorx, SCREEN_W - last); // b14 bug fixed, 1.2b58 bug fixed
-					for (int i = 0; i < SCREEN_W - last; i++) g_vram_w[now - _g.cursorx + i] = 0;
+					for (int i = 0; i < SCREEN_W - last; i++) { g_vram_w[now - _g.cursorx + i] = 0; g_vram_attr[now - _g.cursorx + i] = 0; }
 				}
 				_g.cursorx = 0;
 				return;
@@ -583,9 +593,10 @@ static void screen_putc_internal(char c, int raw_byte) {
 			last--; // 1.2b58 bug fixed
 			vram[last + n] = vram[last];
 			g_vram_w[last + n] = g_vram_w[last];
+			g_vram_attr[last + n] = g_vram_attr[last];
 		}
 		memclear(vram + now, n);
-		for (int i = 0; i < n; i++) g_vram_w[now + i] = 0;
+		for (int i = 0; i < n; i++) { g_vram_w[now + i] = 0; g_vram_attr[now + i] = 0; }
 		_g.cursorx = 0;
 		if (_g.cursory < SCREEN_H - 1) // 1.2b64 bug fixed
 			_g.cursory++;
@@ -603,10 +614,12 @@ static void screen_putc_internal(char c, int raw_byte) {
 			if (i == SCREEN_W * SCREEN_H - 1) { // 1.2b58 画面末尾のbackspaceやdeleteでプログラムが消えるバグ修正
 				vram[i] = 0;
 				g_vram_w[i] = 0;
+				g_vram_attr[i] = 0;
 				break;
 			}
 			vram[i] = vram[i + 1];
 			g_vram_w[i] = g_vram_w[i + 1];
+			g_vram_attr[i] = g_vram_attr[i + 1];
 		}
 	} else if (c == 28) { // left // b13で上書きモード時自由移動
 		if (_g.cursorx > 0) {
@@ -667,6 +680,7 @@ static void screen_putc_internal(char c, int raw_byte) {
 				break;
 			vram[now] = 0;
 			g_vram_w[now] = 0;
+			g_vram_attr[now] = 0;
 		}
 		now++;
 		_g.cursorx = now % SCREEN_W;
@@ -674,7 +688,7 @@ static void screen_putc_internal(char c, int raw_byte) {
 	} else if (c == 12) { // 0x0c 書式送り カーソル位置以降削除
 		int now = _g.cursory * SCREEN_W + _g.cursorx;
 		memclear(vram + now, SCREEN_W * SCREEN_H - now);
-		for (int i = now; i < SCREEN_W * SCREEN_H; i++) g_vram_w[i] = 0;
+		for (int i = now; i < SCREEN_W * SCREEN_H; i++) { g_vram_w[i] = 0; g_vram_attr[i] = 0; }
 	} else if (c == 0x12) { // home
 		int now = _g.cursory * SCREEN_W + _g.cursorx;
 		for (; now > 0;) {
@@ -740,9 +754,11 @@ static void screen_putc_internal(char c, int raw_byte) {
 			for (int i = cxlast - 1; i >= now; i--) {
 				vram[i + 1] = vram[i];
 				g_vram_w[i + 1] = g_vram_w[i];
+				g_vram_attr[i + 1] = g_vram_attr[i];
 			}
 			vram[now] = c;
 			g_vram_w[now] = out_w;
+			g_vram_attr[now] = g_screen_attr_mode;
 			_g.cursorx++;
 			if (now == cxlast) {
 				if (_g.cursorx == SCREEN_W) {
@@ -773,6 +789,7 @@ static void screen_putc_internal(char c, int raw_byte) {
 		} else { // overwrite mode
 			vram[_g.cursory * SCREEN_W + _g.cursorx] = c;
 			g_vram_w[_g.cursory * SCREEN_W + _g.cursorx] = out_w;
+			g_vram_attr[_g.cursory * SCREEN_W + _g.cursorx] = g_screen_attr_mode;
 			_g.cursorx++;
 			if (_g.cursorx == SCREEN_W)
 				screen_enter();

@@ -1032,9 +1032,11 @@ static void token_end() {
 S_INLINE void token_puts() {
 //	if (*pc == '"') // 1.2beta9
 //		pc++;
+	g_screen_attr_mode = 1;
 	while (*pc && *pc != '"') {
 		put_chr(*(pc++));
 	}
+	g_screen_attr_mode = 0;
 	if (*pc == '"')
 		pc++;
 }
