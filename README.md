@@ -1,6 +1,6 @@
 # MisoJam M5 (`味噌Jam`)
 
-[English](README.md) | [日本語](README_ja.md)
+[English](README.md) | [日本語](README_ja.md) | [Samples](Sample.md)
 
 **MisoJam M5 (`味噌Jam`)** is a Japanese (Hiragana / Katakana / JIS Kanji) capable IchigoJam BASIC compatible environment for M5Stack / ESP32 devices, built on the `IJM5Stack` LCD, touch, CardKB, and MicJack platform.
 
