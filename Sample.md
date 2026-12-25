@@ -21,7 +21,7 @@ MisoJam M5 用のサンプルプログラム一覧と、実機へのダウンロ
 | :--- | :--- | :--- |
 | [jp_quiz.bas](samples/jp_quiz.bas) | 日本語・漢字 4択クイズ（全5問） | `2256` |
 | [jp_font_demo.bas](samples/jp_font_demo.bas) | **8×8 美咲** / **16×16 東雲** フォント切替＆おみくじ | `2257` |
-| [jp_memo.bas](samples/jp_memo.bas) | `RUN` 中に `Tab` でかな漢字/英字を切り替えて入力できるミニメモ帳 | — |
+| [jp_memo.bas](samples/jp_memo.bas) | `RUN` 中に `Tab` でかな漢字/英字を切り替えて入力できるミニメモ帳 | `2263` |
 
 ---
 
