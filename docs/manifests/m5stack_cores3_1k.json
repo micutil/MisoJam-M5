@@ -1,0 +1,16 @@
+{
+  "name": "MisoJam M5 1.1.0 (1K) for M5Stack CoreS3",
+  "version": "1.1.0-1K",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "../firmware/m5stack_cores3_1k_merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
