@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MisoJam M5 — Web Installer</title>
+  <link rel="icon" type="image/png" href="./images/misojam-icon.png" />
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --border: #334155;
+      --accent: #f59e0b;
+      --accent-soft: #fde68a;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 26px; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .lang-links { margin-top: 10px; font-size: 0.88rem; }
+    .lang-links a { color: var(--accent-soft); text-decoration: none; margin: 0 8px; }
+    .lang-links a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .step-title { font-size: 1rem; font-weight: 700; margin: 0 0 12px; color: var(--accent-soft); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+    .opt-btn {
+      appearance: none;
+      background: #0f172a;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover { border-color: var(--accent); background: var(--card-hover); }
+    .opt-btn.selected { border-color: var(--accent); background: var(--accent-glow); }
+    .opt-name { display: block; font-weight: 700; font-size: 0.98rem; margin-bottom: 3px; }
+    .opt-desc { display: block; font-size: 0.8rem; color: var(--muted); }
+    .summary-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    .summary-box strong { color: var(--accent-soft); }
+    .install-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    esp-web-install-button::part(button) {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .dl-link { color: var(--muted); font-size: 0.85rem; text-decoration: none; border-bottom: 1px dashed var(--muted); }
+    .dl-link:hover { color: var(--text); border-color: var(--text); }
+    .notice {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 5px; font-size: 0.88em; }
+    ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div style="display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+        <img src="./images/misojam-icon.png" alt="MisoJam M5 Icon" style="height:68px; width:auto;" />
+        <img src="./images/misojam-logo.png" alt="MisoJam M5" style="height:68px; width:auto; max-width:100%;" />
+      </div>
+      <p style="font-weight:700; color:#f8fafc; margin-bottom:4px;">Web Installer</p>
+      <p>Japanese Kanji-capable IchigoJam BASIC for M5Stack / ESP32 (16×16 Shinonome &amp; 8×8 Misaki Fonts)</p>
+      <div class="lang-links">
+        <a href="https://github.com/micutil/MisoJam-M5">GitHub</a> ·
+        <a href="https://github.com/micutil/MisoJam-M5/blob/main/README_ja.md">日本語 README</a> ·
+        <a href="https://github.com/micutil/MisoJam-M5/blob/main/Sample.md">Samples</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="step-title">1. Select Target Board / 対象機種を選択</div>
+      <div class="grid" id="board-grid">
+        <button class="opt-btn selected" data-id="m5stack_core2_4k" data-desc="M5Stack Core2 (320×240 Touch, 4K Program)">
+          <span class="opt-name">M5Stack Core2 (4K)</span>
+          <span class="opt-desc">ESP32 / 320×240 Touch / 4K</span>
+        </button>
+        <button class="opt-btn" data-id="m5stack_cores3_4k" data-desc="M5Stack CoreS3 (320×240 Touch, 4K Program)">
+          <span class="opt-name">M5Stack CoreS3 (4K)</span>
+          <span class="opt-desc">ESP32-S3 / 320×240 Touch / 4K</span>
+        </button>
+        <button class="opt-btn" data-id="m5stack_core_4k" data-desc="M5Stack Core / Basic / Gray / Fire (320×240, 4K)">
+          <span class="opt-name">M5Stack Core (4K)</span>
+          <span class="opt-desc">ESP32 / 320×240 / 4K</span>
+        </button>
+        <button class="opt-btn" data-id="m5cardputer_4k" data-desc="M5Cardputer (240×135, Built-in Keyboard, 4K)">
+          <span class="opt-name">M5Cardputer (4K)</span>
+          <span class="opt-desc">ESP32-S3 / Keyboard / 4K</span>
+        </button>
+        <button class="opt-btn" data-id="m5stickc_plus2_4k" data-desc="M5StickC Plus2 (135×240, 4K)">
+          <span class="opt-name">M5StickC Plus2 (4K)</span>
+          <span class="opt-desc">ESP32 / 135×240 / 4K</span>
+        </button>
+        <button class="opt-btn" data-id="generic_esp32_4k_ili9341" data-desc="Generic ESP32 + External SPI LCD / CYD (4K)">
+          <span class="opt-name">ESP32 + Ext LCD (4K)</span>
+          <span class="opt-desc">ILI9341 / ST7796 / CYD / 4K</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-title">2. Flash Firmware / ファームウェア書き込み</div>
+      <div class="summary-box">
+        Selected: <strong id="sel-name">M5Stack Core2 (4K)</strong><br />
+        <span id="sel-desc" style="color: var(--muted);">M5Stack Core2 (320×240 Touch, 4K Program)</span>
+      </div>
+      <div class="install-row">
+        <esp-web-install-button id="install-btn" manifest="./manifests/m5stack_core2_4k.json"></esp-web-install-button>
+        <a id="dl-bin" class="dl-link" href="./firmware/m5stack_core2_4k_merged.bin" download>Download Merged .bin</a>
+      </div>
+      <div class="notice">
+        ⚠️ Web Serial requires <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on desktop (macOS / Windows / Linux).<br />
+        USB 接続後、シリアルモニタ等を閉じてから「INSTALL」を押してください。CoreS3 / Cardputer 等は BOOT ボタンを押しながら USB 接続が必要な場合があります。
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-title">3. Quick Start (Japanese Fonts &amp; Samples)</div>
+      <ul>
+        <li><code>?"MJ FONT 0"</code> : 16×16 Shinonome Gothic (JIS Level 1 &amp; 2 Kanji, 20×15 default)</li>
+        <li><code>?"MJ FONT 1"</code> : 8×8 Misaki Gothic (40×30 compact high-density mode)</li>
+        <li><code>?"MJ GKP 2256"</code> : Load Kanji Quiz / <code>?"MJ GKP 2257"</code> : Font &amp; Omikuji Demo</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('#board-grid .opt-btn');
+    const installBtn = document.getElementById('install-btn');
+    const selName = document.getElementById('sel-name');
+    const selDesc = document.getElementById('sel-desc');
+    const dlBin = document.getElementById('dl-bin');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        const id = btn.dataset.id;
+        selName.textContent = btn.querySelector('.opt-name').textContent;
+        selDesc.textContent = btn.dataset.desc;
+        installBtn.setAttribute('manifest', `./manifests/${id}.json`);
+        dlBin.setAttribute('href', `./firmware/${id}_merged.bin`);
+      });
+    });
+  </script>
+</body>
+</html>

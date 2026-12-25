@@ -1,4 +1,7 @@
-# MisoJam M5 (`味噌Jam`)
+<p align="center">
+  <img src="images/misojam-icon.png" alt="MisoJam M5 Icon" width="88" valign="middle" />
+  <img src="images/misojam-logo.png" alt="MisoJam M5 (味噌Jam)" height="88" valign="middle" />
+</p>
 
 [English](README.md) | [日本語](README_ja.md) | [サンプル (Sample.md)](Sample.md)
 
@@ -17,6 +20,31 @@
 - **サンプルプログラム（`samples/`）**:
   - `samples/jp_quiz.bas`：日本語・漢字 4択クイズ（kidspod.club：`?"MJ GKP 2256"`）
   - `samples/jp_font_demo.bas`：8×8 / 16×16 フォント切り替え＆おみくじデモ（kidspod.club：`?"MJ GKP 2257"`）
+  - <img src="images/misojam-samples.png" alt="MisoJam M5 サンプル実行画面イメージ" width="640" />
 - **IchigoJam BASIC + MicJack + CardKB + タッチ UI**:
   - IchigoJam BASIC 命令（`PRINT`, `LIST`, `SAVE`/`LOAD`, `OUT`/`IN`/`ANA`/`PWM`/`LED`/`BEEP`/`PLAY`/`I2C` 等）をフルサポート
   - CardKB (I2C)、Web キーボード（`MJ APC` / `MJ SVR`）、画面タッチパッド（`GJ PAD`）、外付け SPI LCD（`MJ EXTLCD`）、microSD（`MJ SDLOAD` / `MJ SDSAVE`）、kidspod.club（`MJ GKP` / `MJ PKP`）に対応。
+
+## Web インストーラ
+Chrome / Edge を使ってブラウザ上から直接ファームウェアを書き込めます：
+- **MisoJam M5 Web Installer**: https://micutil.github.io/MisoJam-M5/
+  *（GitHub リポジトリの `Settings > Pages` で `Branch: main` / `Folder: /docs` を設定すると公開されます）*
+
+## ビルド方法（`arduino-cli`）
+`arduino-cli` と、`m5stack:esp32` ボードパッケージ、および `M5Unified` / `M5GFX` / `NimBLE-Arduino` ライブラリが必要です。
+
+### 1. 単体ビルド例（M5Stack Core2 4K 版）
+```bash
+cd ijm5stack
+arduino-cli compile \
+  --fqbn m5stack:esp32:core2:PSRAM=disabled,PartitionScheme=huge_app \
+  --output-dir build/m5stack_core2_4k \
+  --build-property "compiler.c.extra_flags=-DC99 -DIJ_BOARD_CORE2 -DIJ_4K_MODE=1 -I$(pwd)/src -I$(cd ../IchigoJam_BASIC && pwd) -I$(cd ../console/src && pwd)" \
+  --build-property "compiler.cpp.extra_flags=-DC99 -DIJ_BOARD_CORE2 -DIJ_4K_MODE=1 -I$(pwd)/src -I$(cd ../IchigoJam_BASIC && pwd) -I$(cd ../console/src && pwd)" \
+  .
+```
+
+### 2. Web インストーラ用バイナリ＆マニフェストの一括ビルド
+```bash
+python3 docs/build_firmware.py m5stack_core2_4k m5stack_cores3_4k m5stack_core_4k m5cardputer_4k m5stickc_plus2_4k generic_esp32_4k_ili9341
+```

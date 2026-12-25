@@ -1,8 +1,17 @@
-# MisoJam M5 (`味噌Jam`) Sample Programs
+<p align="center">
+  <img src="images/misojam-icon.png" alt="MisoJam M5 Icon" width="72" valign="middle" />
+  <img src="images/misojam-logo.png" alt="MisoJam M5" height="72" valign="middle" />
+</p>
+
+# Sample Programs
 
 [English README](README.md) | [日本語 README](README_ja.md)
 
 MisoJam M5 用のサンプルプログラム一覧と、実機へのダウンロード・実行方法です。
+
+<p align="center">
+  <img src="images/misojam-samples.png" alt="MisoJam M5 Sample Screen Preview" width="760" />
+</p>
 
 ---
 
