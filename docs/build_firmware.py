@@ -28,8 +28,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core:PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Stack Core",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Stack Core",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stack_core_1k_ili9341",
@@ -38,8 +38,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core:PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Stack Core",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Stack Core",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stack_core_4k",
@@ -48,8 +48,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Stack Core",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Stack Core",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stack_core_4k_ili9341",
@@ -58,8 +58,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Stack Core",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Stack Core",
+        "version": "1.0.1-4K-LCD",
     },
     # M5StampS3 (ESP32-S3) - 4 variants
     {
@@ -69,8 +69,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5StampS3",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5StampS3",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stamp_s3_1k_ili9341",
@@ -79,8 +79,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5StampS3",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5StampS3",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stamp_s3_4k",
@@ -89,8 +89,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5StampS3",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5StampS3",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stamp_s3_4k_ili9341",
@@ -99,8 +99,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5StampS3",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5StampS3",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Cardputer (ESP32-S3) - 2 variants (no external ILI9341)
     {
@@ -110,8 +110,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cardputer:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CARDPUTER",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Cardputer",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Cardputer",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5cardputer_4k",
@@ -120,8 +120,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cardputer:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CARDPUTER -DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Cardputer",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Cardputer",
+        "version": "1.0.1-4K",
     },
     # M5Cardputer-Adv (ESP32-S3) - 4 variants
     {
@@ -131,8 +131,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cardputer:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CARDPUTER_ADV",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Cardputer-Adv",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Cardputer-Adv",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5cardputer_adv_1k_ili9341",
@@ -141,8 +141,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cardputer:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CARDPUTER_ADV -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Cardputer-Adv",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Cardputer-Adv",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5cardputer_adv_4k",
@@ -151,8 +151,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cardputer:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CARDPUTER_ADV -DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Cardputer-Adv",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Cardputer-Adv",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5cardputer_adv_4k_ili9341",
@@ -161,8 +161,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cardputer:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CARDPUTER_ADV -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Cardputer-Adv",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Cardputer-Adv",
+        "version": "1.0.1-4K-LCD",
     },
     # M5StickC Plus2 (ESP32) - 4 variants
     {
@@ -172,8 +172,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus2:PartitionScheme=huge_app,PSRAM=disabled",
         "flags": "-DIJ_BOARD_STICKC_PLUS2",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5StickC Plus2",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5StickC Plus2",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stickc_plus2_1k_ili9341",
@@ -182,8 +182,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus2:PartitionScheme=huge_app,PSRAM=disabled",
         "flags": "-DIJ_BOARD_STICKC_PLUS2 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5StickC Plus2",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5StickC Plus2",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stickc_plus2_4k",
@@ -192,8 +192,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus2:PartitionScheme=huge_app,PSRAM=disabled",
         "flags": "-DIJ_BOARD_STICKC_PLUS2 -DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5StickC Plus2",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5StickC Plus2",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stickc_plus2_4k_ili9341",
@@ -202,8 +202,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus2:PartitionScheme=huge_app,PSRAM=disabled",
         "flags": "-DIJ_BOARD_STICKC_PLUS2 -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5StickC Plus2",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5StickC Plus2",
+        "version": "1.0.1-4K-LCD",
     },
     # M5StickS3 (ESP32-S3) - 4 variants
     {
@@ -213,8 +213,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICK_S3",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5StickS3",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5StickS3",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stick_s3_1k_ili9341",
@@ -223,8 +223,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICK_S3 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5StickS3",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5StickS3",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stick_s3_4k",
@@ -233,8 +233,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICK_S3 -DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5StickS3",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5StickS3",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stick_s3_4k_ili9341",
@@ -243,8 +243,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICK_S3 -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5StickS3",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5StickS3",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Stack Core2 (ESP32) - 4 variants
     {
@@ -254,8 +254,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core2:PSRAM=disabled,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORE2",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Stack Core2",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Stack Core2",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stack_core2_1k_ili9341",
@@ -264,8 +264,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core2:PSRAM=disabled,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORE2 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Stack Core2",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Stack Core2",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stack_core2_4k",
@@ -274,8 +274,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core2:PSRAM=disabled,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORE2 -DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Stack Core2",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Stack Core2",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stack_core2_4k_ili9341",
@@ -284,8 +284,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:core2:PSRAM=disabled,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORE2 -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Stack Core2",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Stack Core2",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Stack CoreS3 (ESP32-S3) - 4 variants
     {
@@ -295,8 +295,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cores3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORES3",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Stack CoreS3",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Stack CoreS3",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stack_cores3_1k_ili9341",
@@ -305,8 +305,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cores3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORES3 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Stack CoreS3",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Stack CoreS3",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stack_cores3_4k",
@@ -315,8 +315,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cores3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORES3 -DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Stack CoreS3",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Stack CoreS3",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stack_cores3_4k_ili9341",
@@ -325,8 +325,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:cores3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_CORES3 -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Stack CoreS3",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Stack CoreS3",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Atom Echo (ESP32-PICO-D4) - 2 variants
     {
@@ -336,8 +336,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atom:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_ATOM_ECHO",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Atom Echo",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Atom Echo",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5atom_echo_4k",
@@ -346,8 +346,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atom:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_ATOM_ECHO -DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Atom Echo",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Atom Echo",
+        "version": "1.0.1-4K",
     },
     # M5StickC (ESP32) - 4 variants
     {
@@ -357,8 +357,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICKC",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5StickC",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5StickC",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stickc_1k_ili9341",
@@ -367,8 +367,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICKC -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5StickC",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5StickC",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stickc_4k",
@@ -377,8 +377,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICKC -DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5StickC",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5StickC",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stickc_4k_ili9341",
@@ -387,8 +387,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_STICKC -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5StickC",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5StickC",
+        "version": "1.0.1-4K-LCD",
     },
     # M5StickC Plus (ESP32) - 4 variants
     {
@@ -398,8 +398,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus:PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5StickC Plus",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5StickC Plus",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stickc_plus_1k_ili9341",
@@ -408,8 +408,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus:PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5StickC Plus",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5StickC Plus",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stickc_plus_4k",
@@ -418,8 +418,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5StickC Plus",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5StickC Plus",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stickc_plus_4k_ili9341",
@@ -428,8 +428,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stickc_plus:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5StickC Plus",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5StickC Plus",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Atom Lite / Matrix (ESP32) - 4 variants
     {
@@ -439,8 +439,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atom:PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Atom Lite/Matrix",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Atom Lite/Matrix",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5atom_1k_ili9341",
@@ -449,8 +449,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atom:PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Atom Lite/Matrix",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Atom Lite/Matrix",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5atom_4k",
@@ -459,8 +459,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atom:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Atom Lite/Matrix",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Atom Lite/Matrix",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5atom_4k_ili9341",
@@ -469,8 +469,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atom:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Atom Lite/Matrix",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Atom Lite/Matrix",
+        "version": "1.0.1-4K-LCD",
     },
     # M5AtomS3 (ESP32-S3) - 4 variants
     {
@@ -480,8 +480,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atoms3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5AtomS3",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5AtomS3",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5atoms3_1k_ili9341",
@@ -490,8 +490,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atoms3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5AtomS3",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5AtomS3",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5atoms3_4k",
@@ -500,8 +500,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atoms3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5AtomS3",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5AtomS3",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5atoms3_4k_ili9341",
@@ -510,8 +510,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:atoms3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5AtomS3",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5AtomS3",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Stamp C3U (ESP32-C3, USB-CDC) - 4 variants
     {
@@ -521,8 +521,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Stamp C3U",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Stamp C3U",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stamp_c3u_1k_ili9341",
@@ -531,8 +531,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Stamp C3U",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Stamp C3U",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stamp_c3u_4k",
@@ -541,8 +541,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Stamp C3U",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Stamp C3U",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stamp_c3u_4k_ili9341",
@@ -551,8 +551,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Stamp C3U",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Stamp C3U",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Stamp C3 (ESP32-C3, USB-UART) - 4 variants
     {
@@ -562,8 +562,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=default,PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Stamp C3",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Stamp C3",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stamp_c3_1k_ili9341",
@@ -572,8 +572,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=default,PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Stamp C3",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Stamp C3",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stamp_c3_4k",
@@ -582,8 +582,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=default,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Stamp C3",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Stamp C3",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stamp_c3_4k_ili9341",
@@ -592,8 +592,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=default,PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Stamp C3",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Stamp C3",
+        "version": "1.0.1-4K-LCD",
     },
     # M5Stamp Pico (ESP32) - 4 variants
     {
@@ -603,8 +603,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for M5Stamp Pico",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for M5Stamp Pico",
+        "version": "1.0.1-1K",
     },
     {
         "id": "m5stamp_pico_1k_ili9341",
@@ -613,8 +613,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "-DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for M5Stamp Pico",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for M5Stamp Pico",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "m5stamp_pico_4k",
@@ -623,8 +623,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for M5Stamp Pico",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for M5Stamp Pico",
+        "version": "1.0.1-4K",
     },
     {
         "id": "m5stamp_pico_4k_ili9341",
@@ -633,8 +633,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "-DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for M5Stamp Pico",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for M5Stamp Pico",
+        "version": "1.0.1-4K-LCD",
     },
     # Generic ESP32 (ESP-WROOM-32 / DevKitC, UART0) - 4 variants
     {
@@ -644,8 +644,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K) for Generic ESP32",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for Generic ESP32",
+        "version": "1.0.1-1K",
     },
     {
         "id": "generic_esp32_1k_ili9341",
@@ -654,8 +654,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for Generic ESP32",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for Generic ESP32",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "generic_esp32_4k",
@@ -664,8 +664,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32 -DIJ_4K_MODE=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K) for Generic ESP32",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for Generic ESP32",
+        "version": "1.0.1-4K",
     },
     {
         "id": "generic_esp32_4k_ili9341",
@@ -674,8 +674,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_pico:PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32 -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x1000,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for Generic ESP32",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for Generic ESP32",
+        "version": "1.0.1-4K-LCD",
     },
     # Generic ESP32-C3 (SuperMini / XIAO ESP32C3 / DevKitM, USB-CDC) - 4 variants
     {
@@ -685,8 +685,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,FlashMode=dio,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32C3",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for Generic ESP32-C3",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for Generic ESP32-C3",
+        "version": "1.0.1-1K",
     },
     {
         "id": "generic_esp32c3_1k_ili9341",
@@ -695,8 +695,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,FlashMode=dio,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32C3 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for Generic ESP32-C3",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for Generic ESP32-C3",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "generic_esp32c3_4k",
@@ -705,8 +705,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,FlashMode=dio,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32C3 -DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for Generic ESP32-C3",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for Generic ESP32-C3",
+        "version": "1.0.1-4K",
     },
     {
         "id": "generic_esp32c3_4k_ili9341",
@@ -715,8 +715,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_c3:CDCOnBoot=cdc,FlashMode=dio,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32C3 -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for Generic ESP32-C3",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for Generic ESP32-C3",
+        "version": "1.0.1-4K-LCD",
     },
     # Generic ESP32-S3 (DevKitC-1, USB-CDC) - 4 variants
     {
@@ -726,8 +726,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,FlashSize=4M,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32S3",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K) for Generic ESP32-S3",
-        "version": "1.1.0-1K",
+        "name": "MisoJam M5 1.0.1 (1K) for Generic ESP32-S3",
+        "version": "1.0.1-1K",
     },
     {
         "id": "generic_esp32s3_1k_ili9341",
@@ -736,8 +736,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,FlashSize=4M,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32S3 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (1K + Ext ILI9341) for Generic ESP32-S3",
-        "version": "1.1.0-1K-LCD",
+        "name": "MisoJam M5 1.0.1 (1K + Ext ILI9341) for Generic ESP32-S3",
+        "version": "1.0.1-1K-LCD",
     },
     {
         "id": "generic_esp32s3_4k",
@@ -746,8 +746,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,FlashSize=4M,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32S3 -DIJ_4K_MODE=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K) for Generic ESP32-S3",
-        "version": "1.1.0-4K",
+        "name": "MisoJam M5 1.0.1 (4K) for Generic ESP32-S3",
+        "version": "1.0.1-4K",
     },
     {
         "id": "generic_esp32s3_4k_ili9341",
@@ -756,8 +756,8 @@ VARIANTS = [
         "fqbn": "m5stack:esp32:stamp_s3:CDCOnBoot=cdc,FlashSize=4M,PartitionScheme=huge_app",
         "flags": "-DIJ_BOARD_GENERIC_ESP32S3 -DIJ_4K_MODE=1 -DIJ_EXT_ILI9341=1",
         "boot_offset": 0x0,
-        "name": "IJM5Stack 1.1.0 (4K + Ext ILI9341) for Generic ESP32-S3",
-        "version": "1.1.0-4K-LCD",
+        "name": "MisoJam M5 1.0.1 (4K + Ext ILI9341) for Generic ESP32-S3",
+        "version": "1.0.1-4K-LCD",
     },
 ]
 

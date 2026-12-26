@@ -1,6 +1,6 @@
 {
-  "name": "MisoJam M5 1.1.0 (4K) for M5StickC Plus2",
-  "version": "1.1.0-4K",
+  "name": "MisoJam M5 1.0.1 (4K) for M5StickC Plus2",
+  "version": "1.0.1-4K",
   "new_install_prompt_erase": true,
   "builds": [
     {

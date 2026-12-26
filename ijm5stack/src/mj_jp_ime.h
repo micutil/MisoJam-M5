@@ -651,6 +651,23 @@ static void mj_ime_feed(unsigned char ch) {
     return;
   }
 
+  // Pass through UTF-8 multibyte sequences from Web/OS IME cleanly
+  if (ch >= 0xC0) {
+    if (g_mj_rom_len == 1 && g_mj_rom[0] == 'n') {
+      mj_ime_clear_rom();
+      mj_ime_emit_kana_from_hira("ん");
+    } else {
+      mj_ime_clear_rom();
+    }
+    mj_ime_commit_yomi();
+    mj_ime_raw_push(ch);
+    return;
+  }
+  if (ch >= 0x80) {
+    mj_ime_raw_push(ch);
+    return;
+  }
+
   // Enter commits active candidate / yomi
   if (ch == '\r' || ch == '\n') {
     if (g_mj_rom_len == 1 && g_mj_rom[0] == 'n') {
