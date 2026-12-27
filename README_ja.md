@@ -3,7 +3,7 @@
   <img src="images/misojam-logo.png" alt="MisoJam M5 (味噌Jam)" height="88" valign="middle" />
 </p>
 
-[English](README.md) | [日本語](README_ja.md) | [サンプル (Sample.md)](Sample.md)
+[English](README.md) | [日本語](README_ja.md) | [サンプル (Sample.md)](Sample.md) | [Web インストーラー](https://micutil.github.io/MisoJam-M5/)
 
 **MisoJam M5（味噌Jam）** は、`IJM5Stack` の LCD・タッチパネル・CardKB・MicJack 機能をベースに、**8×8 美咲フォント** と **16×16 東雲フォント** の両方および日本語ローマ字・かな漢字変換 IME を内蔵した M5Stack / ESP32 向け IchigoJam BASIC 互換環境です。
 
@@ -15,8 +15,8 @@
   - `?"MJ IM0"`（`ASCII`）：標準の英数字・BASIC コマンド入力モード
   - `?"MJ IM1"`（`ひらがな`）：ローマ字 → ひらがなリアルタイム入力
   - `?"MJ IM2"`（`カタカナ`）：ローマ字 → 全角カタカナリアルタイム入力
-  - `?"MJ IM3"`（`かな漢字`）：ローマ字でひらがなを入力し、**Space キー**で漢字変換（押すごとに候補切り替え、Enter や次の文字で確定）
-  - `Tab` / `Ctrl+K`（`0x0B`）：ASCII モードと直前の日本語 IME をワンタッチで切り替えられます。
+  - `?"MJ IM3"`（`かな漢字`）：ローマ字でひらがなを入力し、**Space キー**で漢字変換（12,000 語内蔵辞書搭載。押すごとに候補切り替え、Enter や次の文字で確定）
+  - `Tab` / `Ctrl+K`（`0x0B`）：押すたびに `ASCII`（`TAB:OFF`）→ `ひらがな`（`TAB:あ`）→ `カタカナ`（`TAB:ア`）→ `かな漢字`（`TAB:漢`）と順番に切り替わります（Web キーボードの `TAB` ボタンにも表示されます）。
 - **サンプルプログラム（`samples/`）**:
   - `samples/jp_quiz.bas`：日本語・漢字 4択クイズ（kidspod.club：`?"MJ GKP 2256"`）
   - `samples/jp_font_demo.bas`：8×8 / 16×16 フォント切り替え＆おみくじデモ（kidspod.club：`?"MJ GKP 2257"`）

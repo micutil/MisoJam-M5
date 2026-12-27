@@ -1145,9 +1145,13 @@ void loop() {
       uint16_t bg = inv ? 1 : 0;
       g_canvas.fillSprite(bg);
       g_canvas.startWrite();
+      bool in_quote = false;
+      bool in_rem = false;
       for (int y = 0; y < sh; y++) {
-        bool in_quote = false;
-        bool in_rem = false;
+        if (y == 0 || v[(y - 1) * sw + (sw - 1)] == 0 || v[(y - 1) * sw + (sw - 1)] == ' ') {
+          in_quote = false;
+          in_rem = false;
+        }
         for (int x = 0; x < sw; x++) {
           int idx = y * sw + x;
           uint16_t wch = (v[idx] == 0xFE && vw) ? vw[idx] : v[idx];

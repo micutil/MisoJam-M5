@@ -32,6 +32,10 @@ void ij_push_key_web(unsigned char ch) {
   mj_ime_feed(ch);
 }
 
+const char* ij_ime_mode_label(void) {
+  return mj_ime_short_label();
+}
+
 struct keyflg_def key_flg;
 
 void key_init(void) {

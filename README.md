@@ -3,7 +3,7 @@
   <img src="images/misojam-logo.png" alt="MisoJam M5" height="88" valign="middle" />
 </p>
 
-[English](README.md) | [日本語](README_ja.md) | [Samples](Sample.md)
+[English](README.md) | [日本語](README_ja.md) | [Samples](Sample.md) | [Web Installer](https://micutil.github.io/MisoJam-M5/)
 
 **MisoJam M5 (`味噌Jam`)** is a Japanese (Hiragana / Katakana / JIS Kanji) capable IchigoJam BASIC compatible environment for M5Stack / ESP32 devices, built on the `IJM5Stack` LCD, touch, CardKB, and MicJack platform.
 
@@ -15,8 +15,8 @@
   - `?"MJ IM0"` (`ASCII`): Standard English / BASIC command mode
   - `?"MJ IM1"` (`HIRA`): Romaji → Hiragana input
   - `?"MJ IM2"` (`KANA`): Romaji → Katakana input
-  - `?"MJ IM3"` (`KANJI`): Romaji → Hiragana + **Space** key Kana-Kanji conversion (cycles candidates, Enter/next char commits)
-  - `Tab` / `Ctrl+K` (`0x0B`): Quick toggle between ASCII and Japanese IME.
+  - `?"MJ IM3"` (`KANJI`): Romaji → Hiragana + **Space** key Kana-Kanji conversion (12,000-entry built-in dictionary; cycles candidates, Enter/next char commits)
+  - `Tab` / `Ctrl+K` (`0x0B`): Cycles through `ASCII` (`TAB:OFF`) → `HIRA` (`TAB:あ`) → `KANA` (`TAB:ア`) → `KANJI` (`TAB:漢`) on each press (also shown on the Web Keyboard `TAB` button).
 - **Samples (`samples/`)**:
   - `samples/jp_quiz.bas`: Japanese Kanji 4-choice quiz (`?"MJ GKP 2256"` on kidspod.club)
   - `samples/jp_font_demo.bas`: 8×8 / 16×16 font switcher & omikuji (`?"MJ GKP 2257"` on kidspod.club)

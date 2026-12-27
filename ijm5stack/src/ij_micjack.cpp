@@ -67,6 +67,7 @@ static const char* mj_reset_reason_str(esp_reset_reason_t r) {
 extern "C" {
   void ij_push_key_raw(unsigned char ch);
   void ij_push_key_web(unsigned char ch);
+  const char* ij_ime_mode_label(void);
   #define ij_push_key ij_push_key_raw
   void ij_set_disp_rot(int rot);
   int ij_get_disp_rot(void);
@@ -665,7 +666,7 @@ button.run{background:#059669;}
       <button class="run" onclick="sendStr('RUN\n')">RUN</button>
       <button onclick="sendStr('LIST\n')">LIST</button>
       <button onclick="sendStr('CLS\n')">CLS</button>
-      <button onclick="sendKey(9)">TAB</button>
+      <button id="tabBtn" onclick="sendTab()">TAB:OFF</button>
       <button class="esc" onclick="sendKey(27)">ESC</button>
       <button onclick="sendKey(8)">BS</button>
     </div>
@@ -765,6 +766,17 @@ async function sendKey(k){
   await fetch('/key?c='+k);
   setTimeout(loadScr,120);
 }
+async function refreshTab(){
+  try{
+    const r=await fetch('/ime',{cache:'no-store'});
+    if(r.ok)document.getElementById('tabBtn').textContent=await r.text();
+  }catch(e){}
+}
+async function sendTab(){
+  await fetch('/key?c=9',{cache:'no-store'});
+  await refreshTab();
+  setTimeout(loadScr,120);
+}
 let dotMode=true;
 let fontRom=null;
 const cvs=document.getElementById('scrCvs');
@@ -776,6 +788,7 @@ function toggleView(){
   cvs.style.display=dotMode?'block':'none';
   preEl.style.display=dotMode?'none':'block';
   loadScr();
+refreshTab();
 }
 async function ensureFont(){
   if(fontRom)return true;
@@ -867,6 +880,7 @@ async function loadScr(){
   }catch(e){}finally{setTimeout(loadScr,150);}
 }
 loadScr();
+refreshTab();
 </script></body></html>)rawliteral";
 
 static void mj_start_mdns(void) {
@@ -938,6 +952,10 @@ static void mj_start_web_server(bool silent = false) {
         if (code >= 0 && code <= 255) mj_push_ime_key((unsigned char)code);
       }
       g_web_svr->send(200, "text/plain", "OK");
+    });
+    g_web_svr->on("/ime", []() {
+      g_web_svr->sendHeader("Cache-Control", "no-store");
+      g_web_svr->send(200, "text/plain; charset=utf-8", ij_ime_mode_label());
     });
     g_web_svr->on("/font.bin", []() {
       const uint8_t* f = ij_get_font_rom();
