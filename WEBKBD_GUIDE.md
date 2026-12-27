@@ -1,140 +1,139 @@
-# Web キーボード & ネット接続ガイド（MisoJam / GochuJam / DoubanJam 共通）
+# Web Keyboard & Wi-Fi Setup Guide (IJM5Stack Common Feature)
 
-M5Stack Core2（および対応デバイス）で **Web キーボード + ライブ画面ミラーリング** を使うための、ネット接続設定（QRコード表示、`MJ APL`、`MJ APC`、`MJ SVR`）から iPhone Safari での操作画面までを、ステップごとの図解付きで解説します。
+**English** | [日本語](WEBKBD_GUIDE_ja.md)
 
-> **対象機種**: **MisoJam M5**（日本語） / **GochuJam M5**（韓国語） / **DoubanJam M5**（中国語） 共通
-
----
-
-## STEP 1：まずは Core2 で「BtnA」を 1.5 秒長押し
-
-M5Stack Core2 の画面下部にある **左側の赤丸タッチボタン（`BtnA`）** を **1.5 秒間長押し** すると、自動で Web サーバーが起動し、接続状態に応じた QR コードが表示されます。
-
-<p align="center">
-  <img src="images/webkbd-step1-btn.svg" alt="STEP 1: BtnA 1.5秒長押しとQR表示の分岐" width="820" />
-</p>
-
-- **自宅 Wi-Fi に未接続のとき**: Core2 が親機（SoftAP: `IJM5Stack`）になり、**「`1/2 Wi-Fi AP`」** の QR コードが表示されます。
-- **自宅 Wi-Fi に接続済みのとき**: `1/2` は自動でスキップされ、いきなり **「`WebKbd URL`」** の QR コードが表示されます。
+This step-by-step visual guide explains how to set up Wi-Fi (`QR Code`, `MJ APL`, `MJ APC`, `MJ SVR`) and use the **Web Keyboard + Live Screen Mirroring** on **IJM5Stack** and its multilingual editions (**MisoJam M5 / GochuJam M5 / DoubanJam M5**) using M5Stack Core2 and an iPhone.
 
 ---
 
-## ケース A：SoftAP（直接接続・Wi-Fi ルーター不要）の場合
+## STEP 1: Hold `BtnA` (Bottom-Left Red Circle) on Core2 for 1.5 Seconds
 
-外出先やイベント会場など、Wi-Fi ルーターがない環境で iPhone と Core2 を **1対1で直接つなぐ** 方法です。
+Press and hold the **leftmost red touch circle (`BtnA`)** below the M5Stack Core2 screen for **1.5 seconds**. The built-in Web server starts automatically and displays a QR code based on your current Wi-Fi state.
 
 <p align="center">
-  <img src="images/webkbd-step2-softap.svg" alt="ケースA: SoftAP（直接接続）の手順" width="820" />
+  <img src="images/webkbd-step1-btn-en.svg" alt="STEP 1: Hold BtnA for 1.5s and QR Code Flow" width="820" />
 </p>
 
-1. **Core2 の `BtnA`（左下の赤丸）を 1.5 秒長押し**
-   - 画面上部にシアンの文字で **`1/2 Wi-Fi AP`**、下に **`IJM5Stack`** と QR コードが表示されます。
-   - **iPhone の標準カメラ** でこの QR コードを読み取り、画面上の **「ネットワーク "IJM5Stack" に接続」** をタップします（パスワードなし）。
-   - ※ カメラでうまく読めない場合は、iPhone の「設定」→「Wi-Fi」から **`IJM5Stack`** を選んで接続してください。
-2. **Core2 の `BtnA` を短く 1 回押す**
-   - 画面が **`2/2 WebKbd`** に切り替わり、URL（`http://192.168.4.1/`）の QR コードが表示されます。
-   - **iPhone の標準カメラ** でこの QR コードを読み取り、黄色い URL バナー（`192.168.4.1`）をタップすると **Safari** が開きます。
-3. **Core2 の `BtnA` をもう一度短く押す**
-   - Core2 の画面が通常の **IchigoJam BASIC 画面** に戻ります。
-
-> **注意**: SoftAP（`IJM5Stack`）に接続している間、iPhone はインターネット（外部サイト）には繋がりません。使い終わったら iPhone の Wi-Fi を元の自宅 Wi-Fi に戻してください。
+- **When NOT connected to Home Wi-Fi**: Core2 launches its own SoftAP (`IJM5Stack`) and displays the **`1/2 Wi-Fi AP`** QR code.
+- **When ALREADY connected to Home Wi-Fi**: The `1/2` screen is skipped automatically, and the **`WebKbd URL`** QR code appears immediately.
 
 ---
 
-## ケース B：自宅 Wi-Fi に繋ぐ場合（初回設定：`APL` → `APC` → `SVR`）
+## Case A: SoftAP Mode (Direct Connection — No Router Needed)
 
-自宅の Wi-Fi ルーターに Core2 を参加させると、**iPhone がネットに繋がったまま** Web キーボードが使え、**次回からは電源を入れるだけで自動接続** されます。
+Use this mode when there is no Wi-Fi router around (outdoors, workshops, events) to connect your iPhone **1-to-1 directly** to Core2.
 
 <p align="center">
-  <img src="images/webkbd-step3-homewifi.svg" alt="ケースB/C: 自宅Wi-Fiへの接続手順" width="820" />
+  <img src="images/webkbd-step2-softap-en.svg" alt="Case A: SoftAP Direct Connection Flow" width="820" />
 </p>
 
-> **ヒント（キーボードが無いとき）**: 最初に **ケース A（SoftAP）** で iPhone の Web キーボードを開いておけば、スマホの画面から以下の `MJ` コマンドをそのまま打ち込めます！
+1. **Hold `BtnA` on Core2 for 1.5 seconds**
+   - The screen shows **`1/2 Wi-Fi AP`** and **`IJM5Stack`** with a QR code.
+   - Scan it with your **iPhone Camera** and tap **"Join 'IJM5Stack' Network"** (no password required).
+   - *(Alternatively, open iPhone Settings → Wi-Fi and select `IJM5Stack`.)*
+2. **Short-press `BtnA` on Core2 once**
+   - The screen switches to **`2/2 WebKbd`** (`http://192.168.4.1/`).
+   - Scan this second QR code with your **iPhone Camera** and tap the yellow URL banner to open **Safari**.
+3. **Short-press `BtnA` on Core2 once more**
+   - Core2 returns to the normal **IchigoJam BASIC** screen.
 
-1. **周囲の Wi-Fi をスキャン（`MJ APL`）**
+> **Note**: While connected to SoftAP (`IJM5Stack`), your iPhone cannot reach the external internet. Switch back to your regular Wi-Fi when finished.
+
+---
+
+## Case B: Connecting to Home Wi-Fi (First-Time Setup: `APL` → `APC` → `SVR`)
+
+Connecting Core2 to your home Wi-Fi router lets you use the Web Keyboard **while keeping internet access on your iPhone**, and **auto-connects on every future boot**.
+
+<p align="center">
+  <img src="images/webkbd-step3-homewifi-en.svg" alt="Case B/C: Home Wi-Fi Setup Flow" width="820" />
+</p>
+
+> **Tip (No physical keyboard?)**: Start with **Case A (SoftAP)** to open the Web Keyboard on your iPhone first, then type the `MJ` commands below right from your phone!
+
+1. **Scan nearby Wi-Fi networks (`MJ APL`)**
    ```basic
    ?"MJ APL"
    ```
-   Core2 の画面に、見つかった Wi-Fi が番号付きで表示されます。
+   Core2 lists detected Wi-Fi networks with index numbers:
    ```text
    '0:MyHomeWiFi (-48dBm)
    '1:Guest-AP (-72dBm)
    ```
-2. **番号または SSID を指定して接続（`MJ APC`）**
+2. **Connect by index or SSID (`MJ APC`)**
    ```basic
-   ?"MJ APC 0 パスワード"
+   ?"MJ APC 0 password"
    ```
-   （例：`0` 番の `MyHomeWiFi` に接続する場合。`?"MJ APC MyHomeWiFi パスワード"` のように SSID 直接指定も可能です）
-   - 接続に成功すると **`'CONNECTED 192.168.x.x`** と表示され、SSID とパスワードが本体フラッシュに **自動保存** されます（最大 8 箇所の AP を記憶）。
-   - ※ SoftAP が動いていた場合は自動で停止し、自宅 Wi-Fi モードに切り替わります。
-3. **Web サーバーを起動（`MJ SVR` または `BtnA` 1.5 秒長押し）**
+   *(You can also specify the SSID directly: `?"MJ APC MyHomeWiFi password"`.)*
+   - On success, Core2 prints **`'CONNECTED 192.168.x.x`** and **automatically saves** the SSID and password to flash memory (up to 8 AP slots).
+   - If SoftAP was active, it automatically stops and switches to Home Wi-Fi mode.
+3. **Start the Web server (`MJ SVR` or Hold `BtnA` 1.5s)**
    ```basic
    ?"MJ SVR"
    ```
-   または Core2 の `BtnA` を 1.5 秒長押しします。
-   - コマンド実行時は **`'SVR STARTED 192.168.x.x (http://micjack.local/)`** と表示されます。
-   - `BtnA` 長押しの場合は、いきなり **`WebKbd URL`** の QR コードが表示されます。
-4. **iPhone のカメラで QR を読み取る**（同じ自宅 Wi-Fi に繋がった iPhone を使用）
-   - Safari で `http://192.168.x.x/` または `http://micjack.local/` が開きます。
+   Or hold `BtnA` on Core2 for 1.5 seconds.
+   - The command prints **`'SVR STARTED 192.168.x.x (http://micjack.local/)`**.
+   - Holding `BtnA` jumps straight to the **`WebKbd URL`** QR code.
+4. **Scan the QR code with your iPhone** (connected to the same home Wi-Fi)
+   - Safari opens `http://192.168.x.x/` or `http://micjack.local/`.
 
 ---
 
-## ケース C：自宅 Wi-Fi を一度設定したあと（2回目以降）
+## Case C: Subsequent Boots (Already Configured)
 
-一度 `MJ APC` で自宅 Wi-Fi への接続に成功すると、次回以降は設定作業は不要です。
+Once `MJ APC` succeeds, no further setup is needed:
 
-1. **Core2 の電源を ON にする**
-   - 起動と同時に、前回接続した自宅 Wi-Fi へ **自動で再接続** します（最大 8 秒）。
-   - もし別の場所（会社・学校など）の登録済み Wi-Fi がある場合は、最大 8 スロットの記憶リストから電波の一番強い AP を自動で選んで接続します。
-2. **Core2 の `BtnA` を 1.5 秒長押し**（または `?"MJ SVR"`）
-   - **`1/2` 画面はスキップされ、即座に `WebKbd URL` の QR コード** が表示されます。
-3. **iPhone Safari で開く**
-   - QR コードを読み取るか、Safari に **`http://micjack.local/`** をブックマークしておけば、**次回からは QR を撮らずにそのまま開けます**。
+1. **Power ON Core2**
+   - Automatically reconnects to your last saved Wi-Fi on boot (up to 8 seconds). If multiple locations (up to 8 slots) are saved, it picks the strongest available AP automatically.
+2. **Hold `BtnA` for 1.5 seconds** (or run `?"MJ SVR"`)
+   - Skips the `1/2` screen and immediately displays the **`WebKbd URL`** QR code.
+3. **Open in iPhone Safari**
+   - Scan the QR code, or **bookmark `http://micjack.local/` in Safari** so you don't even need to scan the QR code next time!
 
 ---
 
-## STEP 4：iPhone Safari 上での Web キーボードの見え方
+## STEP 4: Web Keyboard View & Controls on iPhone Safari
 
-ブラウザで開くと、Core2 の画面がリアルタイムで同期表示（ライブミラー）され、iPhone のキーボードから日本語・韓国語・中国語を直接入力できます。
+Once opened in Safari, Core2's screen is mirrored live in real time, and you can type directly from your iPhone keyboard.
 
 <p align="center">
-  <img src="images/webkbd-step4-iphone.svg" alt="STEP 4: iPhone Safari上のWebキーボード画面" width="820" />
+  <img src="images/webkbd-step4-iphone-en.svg" alt="STEP 4: iPhone Safari Web Keyboard Screen" width="820" />
 </p>
 
-### 画面の各部の説明
-- **上部ヘッダー**:
-  - **`DOT` / `TXT` ボタン**: 16×16 ドットの完全再現画面ミラーと、軽量なテキスト表示を切り替えます。
-  - **`Live:ON` / `Line` ボタン**: `Live:ON` では 1 文字打つごとに即送信、`Line` ではまとめて 1 行送信します。
-  - **`Virtual KB` ボタン**: ゲームパッドや特殊キー付きの専用仮想キーボード（`/ijkbl.html`）に切り替えます。
-  - **`KB Close` ボタン**（または黒画面エリアをタップ）: iPhone のソフトウェアキーボードを閉じます。
-- **中央（ライブミラー画面）**:
-  - Core2 の液晶に表示されている日本語・ハングル・中国語がそのままリアルタイムで表示されます。
-- **入力欄 & ワンタップボタン**:
-  - 入力欄をタップすると iPhone の日本語フリック / 韓国語 / 中国語キーボードが開き、変換後の文字（UTF-8）をそのまま送信できます。
-  - **`RUN` / `LIST` / `CLS` / `ESC` / `BS` / 矢印 / `" : ? ↵`**: よく使う命令や記号をワンタップで入力できます。
-  - **IME 切替ボタン（機種ごとの違い）**:
-    - **MisoJam / DoubanJam**: **`TAB:OFF`** ボタン（押すと本体の `Tab` IME 状態を切り替えます）
-    - **GochuJam**: **`IME:OFF`** ボタン（押すたびに **`IME:OFF` → `IME:ROM`（ローマ字）→ `IME:2B`（2ボル式）** と切り替わります）
+### UI Overview
+- **Header Controls**:
+  - **`DOT` / `TXT`**: Switch between pixel-accurate dot mirroring and lightweight text view.
+  - **`Live:ON` / `Line`**: `Live:ON` sends each keystroke immediately; `Line` sends a full line on Enter.
+  - **`Virtual KB`**: Opens the full virtual keyboard & gamepad layout (`/ijkbl.html`).
+  - **`KB Close`** (or tap the black mirror area): Dismisses the iPhone software keyboard.
+- **Center (Live Mirror Screen)**:
+  - Mirrors Core2's LCD in real time (ASCII, Kana, Japanese, Hangul, and Chinese).
+- **Input Box & Quick Buttons**:
+  - Tap the input box to type with your iPhone's native keyboard (supports UTF-8 multilingual input on MisoJam / GochuJam / DoubanJam).
+  - **`RUN` / `LIST` / `CLS` / `ESC` / `BS` / Arrows / `" : ? ↵`**: One-tap shortcuts for common BASIC commands and symbols.
+  - **IME Button Difference**:
+    - **IJM5Stack / MisoJam / DoubanJam**: **`TAB:OFF`** button (sends `Tab`)
+    - **GochuJam**: **`IME:OFF`** button (cycles **`IME:OFF` → `IME:ROM` (Romaja) → `IME:2B` (2-Beolsik)**)
 
 ---
 
-## よく使う Wi-Fi / Web 関連コマンド一覧 & トラブルシューティング
+## Quick Command Reference & Troubleshooting
 
-| コマンド | 動作 |
+| Command | Description |
 |---|---|
-| `?"MJ APL"` | 周囲の Wi-Fi（SSID）をスキャンして番号付きで一覧表示 |
-| `?"MJ APC 0 パスワード"` | 一覧の `0` 番の Wi-Fi に接続（成功で自動保存） |
-| `?"MJ APC"` | 保存済みの Wi-Fi に手動で再接続（接続済みなら IP を表示） |
-| `?"MJ APS"` | 現在の Wi-Fi 接続状態を確認（`1 (IP)` または `0`） |
-| `?"MJ RGL"` | 自動保存されている最大 8 個の Wi-Fi スロット一覧を表示 |
-| `?"MJ RGC 0"` | 記憶済みスロット `0` 番に接続 |
-| `?"MJ SVR"` | Web キーボードサーバーを起動 |
-| `?"MJ SVR STOP"` | Web サーバーと SoftAP を停止 |
+| `?"MJ APL"` | Scan nearby Wi-Fi networks and show numbered list |
+| `?"MJ APC 0 password"` | Connect to network #0 and auto-save credentials |
+| `?"MJ APC"` | Reconnect to saved Wi-Fi (or show current IP) |
+| `?"MJ APS"` | Check Wi-Fi status (`1 (IP)` or `0`) |
+| `?"MJ RGL"` | List saved Wi-Fi slots (up to 8) |
+| `?"MJ RGC 0"` | Connect to saved slot #0 |
+| `?"MJ SVR"` | Start the Web Keyboard server |
+| `?"MJ SVR STOP"` | Stop the Web server and SoftAP |
 
-### うまく繋がらないときは？
-- **`http://micjack.local/` が開かない場合**:
-  QR コードの下に表示されている IP アドレス（例: `http://192.168.1.45/`）を直接 Safari に入力してください。また、iPhone が **Core2 と同じ Wi-Fi（または `IJM5Stack`）** に繋がっているかご確認ください。
-- **自宅の Wi-Fi が 5GHz の場合**:
-  ESP32（M5Stack Core2）は **2.4GHz 帯の Wi-Fi のみ** 対応しています。`?"MJ APL"` に出てこない場合は 2.4GHz 側の SSID（`-G` や `2G` 等）をお選びください。
-- **SSID にスペース（空白）が含まれる場合**:
-  スペースの前に `\` を入れて `?"MJ APC My\ Home\ WiFi パスワード"` のように入力してください。
+### Troubleshooting
+- **`http://micjack.local/` doesn't open**:
+  Enter the IP address shown below the QR code directly in Safari (e.g., `http://192.168.1.45/`), and verify your iPhone is on the **same Wi-Fi** (or `IJM5Stack`).
+- **Home Wi-Fi is 5GHz**:
+  ESP32 (M5Stack Core2) supports **2.4GHz Wi-Fi only**. Choose your 2.4GHz SSID if yours does not appear in `?"MJ APL"`.
+- **SSID contains spaces**:
+  Escape spaces with `\`, e.g. `?"MJ APC My\ Home\ WiFi password"`.

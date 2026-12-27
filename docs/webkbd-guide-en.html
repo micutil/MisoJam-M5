@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Keyboard &amp; Wi-Fi Setup Guide — IJM5Stack Common Feature</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --purple: #d8b4fe;
+      --yellow: #fde047;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .nav { margin-top: 14px; font-size: 0.9rem; }
+    .nav a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+    .nav a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .tag-blue { background: #0369a1; color: #e0f2fe; }
+    .tag-green { background: #15803d; color: #dcfce7; }
+    .tag-purple { background: #7e22ce; color: #f3e8ff; }
+    .tag-amber { background: #92400e; color: #fef3c7; }
+    .fig { margin: 14px 0; text-align: center; }
+    .fig img {
+      width: 100%;
+      max-width: 860px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+    ol, ul { margin: 8px 0 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    code {
+      background: #020617;
+      border: 1px solid #334155;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      color: var(--green);
+    }
+    pre {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--green);
+      margin: 10px 0;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    .tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #0f172a; color: var(--accent); }
+    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">IJM5Stack Common Feature</span>
+        <span class="badge">MisoJam / GochuJam / DoubanJam</span>
+      </div>
+      <h1>Web Keyboard &amp; Wi-Fi Setup Guide</h1>
+      <p>From QR Code Display (<code>BtnA</code> Long Press) &amp; <code>MJ APL</code> / <code>APC</code> / <code>SVR</code> to iPhone Safari</p>
+      <div class="nav">
+        <a href="./">← Web Installer</a> ·
+        <a href="./webkbd-guide.html">日本語</a> ·
+        <strong>English</strong>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2><span class="tag tag-blue">STEP 1</span> Hold <code>BtnA</code> (Bottom-Left Red Circle) on Core2 for 1.5s</h2>
+      <p>Press and hold the <strong>leftmost red touch circle (<code>BtnA</code>)</strong> below the M5Stack Core2 screen for <strong>1.5 seconds</strong>. The Web server starts automatically and shows a QR code based on your current Wi-Fi status.</p>
+      <div class="fig"><img src="./images/webkbd-step1-btn-en.svg" alt="STEP 1: Hold BtnA for 1.5s and QR Code Flow" /></div>
+      <ul>
+        <li><strong>Not connected to Home Wi-Fi (SoftAP)</strong>: Core2 starts an AP named <code>IJM5Stack</code> and displays the <strong><code>1/2 Wi-Fi AP</code></strong> QR code.</li>
+        <li><strong>Already connected to Home Wi-Fi</strong>: Skips <code>1/2</code> automatically and displays the <strong><code>WebKbd URL</code></strong> QR code directly.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-blue">Case A</span> SoftAP Mode (Direct Connection — No Router Needed)</h2>
+      <p>Connect your iPhone <strong>1-to-1 directly</strong> to Core2 even when no Wi-Fi router is available.</p>
+      <div class="fig"><img src="./images/webkbd-step2-softap-en.svg" alt="Case A: SoftAP Direct Connection Flow" /></div>
+      <ol>
+        <li><strong>Hold <code>BtnA</code> on Core2 for 1.5 seconds</strong><br />
+          Scan the <code>1/2 Wi-Fi AP</code> (<code>IJM5Stack</code>) QR code with your <strong>iPhone Camera</strong> and tap "Join 'IJM5Stack' Network" (no password).</li>
+        <li><strong>Short-press <code>BtnA</code> on Core2 once</strong><br />
+          The screen switches to <code>2/2 WebKbd</code> (<code>http://192.168.4.1/</code>). Scan this QR code with your iPhone Camera and tap the banner to open Safari.</li>
+        <li><strong>Short-press <code>BtnA</code> on Core2 once more</strong><br />
+          Core2 returns to the normal IchigoJam BASIC screen.</li>
+      </ol>
+      <div class="note">
+        While connected to SoftAP (<code>IJM5Stack</code>), your iPhone cannot access the external internet. Switch back to your home Wi-Fi when done.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-green">Case B</span> Home Wi-Fi (First-Time Setup: <code>APL</code> → <code>APC</code> → <code>SVR</code>)</h2>
+      <p>Connecting Core2 to your home router lets you use the Web Keyboard <strong>while keeping internet access on your iPhone</strong>, and saves credentials to flash memory.</p>
+      <div class="fig"><img src="./images/webkbd-step3-homewifi-en.svg" alt="Case B/C: Home Wi-Fi Setup Flow" /></div>
+      <div class="tip">
+        <strong>No physical keyboard?</strong> Use Case A (SoftAP) first to open the Web Keyboard on your iPhone, then type the <code>MJ</code> commands below from your phone!
+      </div>
+      <ol>
+        <li><strong>Scan nearby Wi-Fi networks (<code>MJ APL</code>)</strong>
+          <pre>?"MJ APL"</pre>
+          Core2 lists networks with index numbers like <code>'0:MyHomeWiFi (-48dBm)</code>.
+        </li>
+        <li><strong>Connect by index or SSID (<code>MJ APC</code>)</strong>
+          <pre>?"MJ APC 0 password"</pre>
+          (Or specify SSID directly: <code>?"MJ APC MyHomeWiFi password"</code>. Escape spaces with <code>\ </code>.)<br />
+          On success, Core2 prints <code>'CONNECTED 192.168.x.x</code> and auto-saves up to 8 AP slots.
+        </li>
+        <li><strong>Start the Web server (<code>MJ SVR</code> or Hold <code>BtnA</code> 1.5s)</strong>
+          <pre>?"MJ SVR"</pre>
+          Prints <code>'SVR STARTED 192.168.x.x (http://micjack.local/)</code>. Holding <code>BtnA</code> for 1.5s shows the <code>WebKbd URL</code> QR code immediately.
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-purple">Case C</span> Subsequent Boots (Already Configured)</h2>
+      <ol>
+        <li><strong>Power ON Core2</strong>: Auto-reconnects to your last saved Wi-Fi (up to 8s), or selects the strongest AP from up to 8 saved slots.</li>
+        <li><strong>Hold <code>BtnA</code> for 1.5s</strong> (or run <code>?"MJ SVR"</code>): Skips <code>1/2</code> and immediately shows the <strong><code>WebKbd URL</code></strong> QR code.</li>
+        <li><strong>Open in iPhone Safari</strong>: Bookmark <code>http://micjack.local/</code> in Safari so you don't even need to scan the QR code next time!</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-amber">STEP 4</span> Web Keyboard View &amp; Controls on iPhone Safari</h2>
+      <p>Core2's screen is mirrored live in real time, and you can type directly using your iPhone's native keyboard.</p>
+      <div class="fig"><img src="./images/webkbd-step4-iphone-en.svg" alt="STEP 4: iPhone Safari Web Keyboard Screen" /></div>
+      <ul>
+        <li><strong>Header Controls</strong>: <code>DOT</code> (dot mirror / text view), <code>Live:ON</code> (real-time / line mode), <code>Virtual KB</code> (gamepad &amp; full KB), <code>KB Close</code> (dismiss keyboard)</li>
+        <li><strong>Live Mirror Screen</strong>: Syncs with Core2's LCD in real time. Tap the black area to dismiss the iPhone keyboard.</li>
+        <li><strong>Input Box</strong>: Supports native iPhone keyboards (including UTF-8 Japanese / Korean / Chinese input on multilingual editions).</li>
+        <li><strong>IME Button Difference</strong>:
+          <ul>
+            <li><strong>IJM5Stack / MisoJam / DoubanJam</strong>: <code>TAB:OFF</code> button (sends <code>Tab</code>)</li>
+            <li><strong>GochuJam</strong>: <code>IME:OFF</code> button cycles <code>IME:OFF</code> → <code>IME:ROM</code> (Romaja) → <code>IME:2B</code> (2-Beolsik)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Command Reference &amp; Troubleshooting</h2>
+      <table>
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>?"MJ APL"</code></td><td>Scan nearby Wi-Fi networks and show numbered list</td></tr>
+          <tr><td><code>?"MJ APC 0 password"</code></td><td>Connect to network #0 and auto-save credentials</td></tr>
+          <tr><td><code>?"MJ APC"</code></td><td>Reconnect to saved Wi-Fi (or show current IP)</td></tr>
+          <tr><td><code>?"MJ APS"</code></td><td>Check connection status (<code>1 (IP)</code> or <code>0</code>)</td></tr>
+          <tr><td><code>?"MJ RGL"</code> / <code>?"MJ RGC 0"</code></td><td>List saved Wi-Fi slots (up to 8) / connect to slot #0</td></tr>
+          <tr><td><code>?"MJ SVR"</code> / <code>?"MJ SVR STOP"</code></td><td>Start / stop Web Keyboard server</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>Troubleshooting</strong>:
+        <ul>
+          <li>ESP32 (Core2) supports <strong>2.4GHz Wi-Fi only</strong> (5GHz is not supported).</li>
+          <li>If <code>http://micjack.local/</code> doesn't open, type the IP address shown below the QR code (e.g., <code>http://192.168.1.45/</code>).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>IJM5Stack / MisoJam M5 / GochuJam M5 / DoubanJam M5 — Common Web Keyboard Guide</footer>
+  </div>
+</body>
+</html>
