@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Keyboard &amp; Wi-Fi Setup Guide — MisoJam / GochuJam / DoubanJam M5</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --purple: #d8b4fe;
+      --yellow: #fde047;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.65rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .nav { margin-top: 14px; font-size: 0.9rem; }
+    .nav a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+    .nav a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .tag-blue { background: #0369a1; color: #e0f2fe; }
+    .tag-green { background: #15803d; color: #dcfce7; }
+    .tag-purple { background: #7e22ce; color: #f3e8ff; }
+    .tag-amber { background: #92400e; color: #fef3c7; }
+    .fig {
+      margin: 14px 0;
+      text-align: center;
+    }
+    .fig img {
+      width: 100%;
+      max-width: 860px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+    }
+    ol, ul { margin: 8px 0 0; padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    code {
+      background: #020617;
+      border: 1px solid #334155;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      color: var(--green);
+    }
+    pre {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      color: var(--green);
+      margin: 10px 0;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+    }
+    .tip {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #0f172a; color: var(--accent); }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge">MisoJam M5 (日本語)</span>
+        <span class="badge">GochuJam M5 (한국어)</span>
+        <span class="badge">DoubanJam M5 (中文)</span>
+      </div>
+      <h1>Web キーボード &amp; Wi-Fi 接続ガイド</h1>
+      <p>QRコード表示（<code>BtnA</code> 長押し）・<code>MJ APL</code> / <code>APC</code> / <code>SVR</code> から iPhone Safari での表示・入力まで</p>
+      <div class="nav">
+        <a href="./">← Web Installer</a> ·
+        <a href="./sample.html">Samples</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2><span class="tag tag-blue">STEP 1</span> まずは Core2 で「BtnA」を 1.5 秒長押し</h2>
+      <p>M5Stack Core2 の画面下部にある <strong>左側の赤丸タッチボタン（<code>BtnA</code>）</strong> を <strong>1.5 秒間長押し</strong> すると、Web サーバーが自動起動し、Wi-Fi の状態に応じた QR コードが表示されます。</p>
+      <div class="fig">
+        <img src="./images/webkbd-step1-btn.svg" alt="STEP 1: BtnA 1.5秒長押しとQR表示の分岐" />
+      </div>
+      <ul>
+        <li><strong>自宅 Wi-Fi に未接続のとき（SoftAP）</strong>: Core2 がアクセスポイント <code>IJM5Stack</code> を立ち上げ、<strong><code>1/2 Wi-Fi AP</code></strong> の QR コードが出ます。</li>
+        <li><strong>自宅 Wi-Fi に接続済みのとき</strong>: <code>1/2</code> 画面はスキップされ、いきなり <strong><code>WebKbd URL</code></strong> の QR コードが出ます。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-blue">ケース A</span> SoftAP（直接接続・ルーター不要）の場合</h2>
+      <p>Wi-Fi ルーターがない環境でも、Core2 と iPhone を <strong>1対1で直接つないで</strong> Web キーボードを使えます。</p>
+      <div class="fig">
+        <img src="./images/webkbd-step2-softap.svg" alt="ケースA: SoftAP（直接接続）の手順" />
+      </div>
+      <ol>
+        <li><strong>Core2 の <code>BtnA</code>（左下の赤丸）を 1.5 秒長押し</strong><br />
+          画面に <code>1/2 Wi-Fi AP</code>（<code>IJM5Stack</code>）の QR コードが出たら、<strong>iPhone の標準カメラ</strong> で読み取り、黄色いバナー「ネットワーク "IJM5Stack" に接続」をタップします（パスワードなし）。</li>
+        <li><strong>Core2 の <code>BtnA</code> を短く 1 回押す</strong><br />
+          画面が <code>2/2 WebKbd</code>（<code>http://192.168.4.1/</code>）に切り替わります。もう一度 iPhone のカメラで読み取り、URL バナーをタップすると Safari が開きます。</li>
+        <li><strong>Core2 の <code>BtnA</code> をもう一度短く押す</strong><br />
+          Core2 の画面が通常の IchigoJam BASIC 画面に戻ります。</li>
+      </ol>
+      <div class="note">
+        SoftAP（<code>IJM5Stack</code>）接続中、iPhone は外部インターネットに接続できません。作業が終わったら iPhone の Wi-Fi を元に戻してください。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-green">ケース B</span> 自宅 Wi-Fi に繋ぐ場合（初回設定：<code>APL</code> → <code>APC</code> → <code>SVR</code>）</h2>
+      <p>自宅の Wi-Fi ルーターに接続すると、<strong>iPhone がネットに繋がったまま</strong> Web キーボードが使え、SSID とパスワードも本体フラッシュに自動保存されます。</p>
+      <div class="fig">
+        <img src="./images/webkbd-step3-homewifi.svg" alt="ケースB/C: 自宅Wi-Fiへの接続手順" />
+      </div>
+      <div class="tip">
+        <strong>物理キーボードが無い場合</strong>: まず「ケース A（SoftAP）」で iPhone の Web キーボードを開いておけば、スマホ画面から下の <code>MJ</code> コマンドを入力できます。
+      </div>
+      <ol>
+        <li><strong>周囲の Wi-Fi を一覧表示（<code>MJ APL</code>）</strong>
+          <pre>?"MJ APL"</pre>
+          Core2 画面に <code>'0:MyHomeWiFi (-48dBm)</code> のように番号付きで表示されます。
+        </li>
+        <li><strong>番号または SSID で接続（<code>MJ APC</code>）</strong>
+          <pre>?"MJ APC 0 パスワード"</pre>
+          （SSID を直接書く場合は <code>?"MJ APC MyHomeWiFi パスワード"</code>。スペースを含む場合は <code>\ </code> でエスケープ）<br />
+          成功すると <code>'CONNECTED 192.168.x.x</code> と表示され、設定が本体に自動保存されます（最大 8 箇所まで記憶）。
+        </li>
+        <li><strong>Web サーバーを起動（<code>MJ SVR</code> または <code>BtnA</code> 1.5 秒長押し）</strong>
+          <pre>?"MJ SVR"</pre>
+          コマンド時は <code>'SVR STARTED 192.168.x.x (http://micjack.local/)</code> と表示されます。<code>BtnA</code> を 1.5 秒長押しすれば QR コード（<code>WebKbd URL</code>）が表示されます。
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-purple">ケース C</span> 自宅 Wi-Fi を一度設定したあと（2回目以降）</h2>
+      <ol>
+        <li><strong>Core2 の電源を ON にする</strong>: 前回接続した自宅 Wi-Fi へ自動で再接続します（最大 8 秒）。登録済みの複数拠点がある場合は最良電波の AP を自動選択します。</li>
+        <li><strong><code>BtnA</code> を 1.5 秒長押し</strong>（または <code>?"MJ SVR"</code>）: <code>1/2</code> 画面を飛ばして、いきなり <strong><code>WebKbd URL</code></strong> の QR コードが表示されます。</li>
+        <li><strong>iPhone Safari で開く</strong>: Safari に <code>http://micjack.local/</code> をブックマークしておけば、次回からは QR コードを撮らなくてもそのまま開けます。</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><span class="tag tag-amber">STEP 4</span> iPhone Safari 上での Web キーボードの見え方</h2>
+      <p>ブラウザが開くと、Core2 の画面がリアルタイムで同期表示（ライブミラー）され、iPhone の日本語・韓国語・中国語キーボードから直接入力できます。</p>
+      <div class="fig">
+        <img src="./images/webkbd-step4-iphone.svg" alt="STEP 4: iPhone Safari上のWebキーボード画面" />
+      </div>
+      <ul>
+        <li><strong>ヘッダーボタン</strong>: <code>DOT</code>（ドット完全再現 / テキスト表示切替）、<code>Live:ON</code>（リアルタイム送信 / 行送信切替）、<code>Virtual KB</code>（仮想ゲームパッド付き画面）、<code>KB Close</code>（キーボード収納）</li>
+        <li><strong>ライブミラー画面</strong>: Core2 の 16×16 ドット画面と完全同期。黒画面をタップしてもキーボードを閉じられます。</li>
+        <li><strong>多言語入力</strong>: 入力欄に iPhone の日本語フリック / 韓国語 / 中国語を入力すると、UTF-8 でそのまま Core2 へ送信されます。</li>
+        <li><strong>IME 切替ボタンの違い</strong>:
+          <ul>
+            <li><strong>MisoJam / DoubanJam</strong>: <code>TAB:OFF</code> ボタンで本体 IME 状態を切替</li>
+            <li><strong>GochuJam</strong>: <code>IME:OFF</code> ボタンで <code>IME:OFF</code> → <code>IME:ROM</code>（ローマ字）→ <code>IME:2B</code>（2ボル式）を切替</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Wi-Fi / Web コマンド早見表 &amp; トラブルシューティング</h2>
+      <table>
+        <thead>
+          <tr><th>コマンド</th><th>説明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>?"MJ APL"</code></td><td>周囲の Wi-Fi をスキャンして番号付きで一覧表示</td></tr>
+          <tr><td><code>?"MJ APC 0 パスワード"</code></td><td>一覧の 0 番の Wi-Fi に接続して自動保存</td></tr>
+          <tr><td><code>?"MJ APC"</code></td><td>保存済みの Wi-Fi に再接続（接続済みなら IP 表示）</td></tr>
+          <tr><td><code>?"MJ APS"</code></td><td>接続状態を確認（<code>1 (IP)</code> または <code>0</code>）</td></tr>
+          <tr><td><code>?"MJ RGL"</code> / <code>?"MJ RGC 0"</code></td><td>記憶済み Wi-Fi スロット（最大8件）の一覧表示 / 接続</td></tr>
+          <tr><td><code>?"MJ SVR"</code> / <code>?"MJ SVR STOP"</code></td><td>Web キーボードサーバーの起動 / 停止</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <strong>繋がらないときは</strong>:
+        <ul>
+          <li>ESP32（Core2）は <strong>2.4GHz 帯の Wi-Fi のみ</strong> 対応しています（5GHz 帯は非対応）。</li>
+          <li><code>http://micjack.local/</code> が開かない場合は、QR 下に表示されている IP アドレス（例: <code>http://192.168.1.45/</code>）を直接入力してください。</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      MisoJam M5 / GochuJam M5 / DoubanJam M5 — Common Web Keyboard Guide
+    </footer>
+  </div>
+</body>
+</html>

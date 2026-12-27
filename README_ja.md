@@ -3,7 +3,7 @@
   <img src="images/misojam-logo.png" alt="MisoJam M5 (味噌Jam)" height="88" valign="middle" />
 </p>
 
-[English](README.md) | [日本語](README_ja.md) | [サンプル (Sample.md)](Sample.md) | [Web インストーラー](https://micutil.github.io/MisoJam-M5/)
+[English](README.md) | [日本語](README_ja.md) | [サンプル (Sample.md)](Sample.md) | [Webキーボードガイド](WEBKBD_GUIDE.md) | [Web インストーラー](https://micutil.github.io/MisoJam-M5/)
 
 **MisoJam M5（味噌Jam）** は、`IJM5Stack` の LCD・タッチパネル・CardKB・MicJack 機能をベースに、**8×8 美咲フォント** と **16×16 東雲フォント** の両方および日本語ローマ字・かな漢字変換 IME を内蔵した M5Stack / ESP32 向け IchigoJam BASIC 互換環境です。
 

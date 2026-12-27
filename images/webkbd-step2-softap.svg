@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif; }
+      .m { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="900" height="410" rx="16" fill="#0f172a"/>
+  <text x="450" y="34" text-anchor="middle" fill="#38bdf8" font-size="18" font-weight="bold" class="t">ケース A：SoftAP（直接接続・ルーター不要）の手順と見え方</text>
+
+  <!-- Step A1 -->
+  <g transform="translate(24,56)">
+    <rect x="0" y="0" width="266" height="325" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <rect x="14" y="12" width="238" height="24" rx="6" fill="#0369a1"/>
+    <text x="133" y="29" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="bold" class="t">① Core2 の「1/2」QRを読み取る</text>
+    <!-- Core2 screen -->
+    <rect x="53" y="48" width="160" height="122" rx="8" fill="#000" stroke="#475569" stroke-width="2"/>
+    <text x="133" y="65" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="bold" class="m">1/2 Wi-Fi AP</text>
+    <rect x="98" y="72" width="70" height="70" rx="3" fill="#fff"/>
+    <rect x="104" y="78" width="16" height="16" fill="#000"/><rect x="107" y="81" width="10" height="10" fill="#fff"/><rect x="110" y="84" width="4" height="4" fill="#000"/>
+    <rect x="146" y="78" width="16" height="16" fill="#000"/><rect x="149" y="81" width="10" height="10" fill="#fff"/><rect x="152" y="84" width="4" height="4" fill="#000"/>
+    <rect x="104" y="120" width="16" height="16" fill="#000"/><rect x="107" y="123" width="10" height="10" fill="#fff"/><rect x="110" y="126" width="4" height="4" fill="#000"/>
+    <rect x="124" y="98" width="18" height="18" fill="#000"/>
+    <text x="133" y="155" text-anchor="middle" fill="#fff" font-size="9.5" class="m">IJM5Stack</text>
+    <text x="133" y="166" text-anchor="middle" fill="#fde047" font-size="8.5" class="m">BTN: Next URL</text>
+    <!-- iPhone camera banner -->
+    <rect x="20" y="184" width="226" height="86" rx="10" fill="#020617" stroke="#475569" stroke-width="1.5"/>
+    <text x="133" y="203" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="t">iPhone 標準カメラの画面</text>
+    <rect x="34" y="213" width="198" height="30" rx="15" fill="#fde047"/>
+    <text x="133" y="232" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="bold" class="t">ネットワーク "IJM5Stack" に接続</text>
+    <text x="133" y="261" text-anchor="middle" fill="#cbd5e1" font-size="10" class="t">黄色いバナーをタップ →「接続」</text>
+    <text x="133" y="294" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="t">※設定アプリ → Wi-Fi から</text>
+    <text x="133" y="310" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="t">「IJM5Stack」（パスなし）でもOK</text>
+  </g>
+
+  <polygon points="300,218 312,210 312,226" fill="#38bdf8" transform="rotate(180 306 218)"/>
+
+  <!-- Step A2 -->
+  <g transform="translate(317,56)">
+    <rect x="0" y="0" width="266" height="325" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <rect x="14" y="12" width="238" height="24" rx="6" fill="#0369a1"/>
+    <text x="133" y="29" text-anchor="middle" fill="#e0f2fe" font-size="12" font-weight="bold" class="t">② BtnA 短押しで「2/2」へ切替</text>
+    <!-- Core2 screen 2/2 -->
+    <rect x="53" y="48" width="160" height="122" rx="8" fill="#000" stroke="#475569" stroke-width="2"/>
+    <text x="133" y="65" text-anchor="middle" fill="#22d3ee" font-size="11" font-weight="bold" class="m">2/2 WebKbd</text>
+    <rect x="98" y="72" width="70" height="70" rx="3" fill="#fff"/>
+    <rect x="104" y="78" width="16" height="16" fill="#000"/><rect x="107" y="81" width="10" height="10" fill="#fff"/><rect x="110" y="84" width="4" height="4" fill="#000"/>
+    <rect x="146" y="78" width="16" height="16" fill="#000"/><rect x="149" y="81" width="10" height="10" fill="#fff"/><rect x="152" y="84" width="4" height="4" fill="#000"/>
+    <rect x="104" y="120" width="16" height="16" fill="#000"/><rect x="107" y="123" width="10" height="10" fill="#fff"/><rect x="110" y="126" width="4" height="4" fill="#000"/>
+    <rect x="128" y="102" width="16" height="16" fill="#000"/>
+    <text x="133" y="155" text-anchor="middle" fill="#fff" font-size="9" class="m">http://192.168.4.1/</text>
+    <text x="133" y="166" text-anchor="middle" fill="#fde047" font-size="8.5" class="m">micjack.local</text>
+    <!-- iPhone camera banner -->
+    <rect x="20" y="184" width="226" height="86" rx="10" fill="#020617" stroke="#475569" stroke-width="1.5"/>
+    <text x="133" y="203" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="t">iPhone 標準カメラの画面</text>
+    <rect x="34" y="213" width="198" height="30" rx="15" fill="#fde047"/>
+    <text x="133" y="232" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="bold" class="m">192.168.4.1（Safariで開く）</text>
+    <text x="133" y="261" text-anchor="middle" fill="#cbd5e1" font-size="10" class="t">URLバナーをタップしてSafariを開く</text>
+    <text x="133" y="294" text-anchor="middle" fill="#94a3b8" font-size="10.5" class="t">※Safariのアドレスバーに直接</text>
+    <text x="133" y="310" text-anchor="middle" fill="#cbd5e1" font-size="10.5" class="m">http://192.168.4.1/ でもOK</text>
+  </g>
+
+  <polygon points="593,218 605,210 605,226" fill="#38bdf8" transform="rotate(180 599 218)"/>
+
+  <!-- Step A3 -->
+  <g transform="translate(610,56)">
+    <rect x="0" y="0" width="266" height="325" rx="12" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+    <rect x="14" y="12" width="238" height="24" rx="6" fill="#15803d"/>
+    <text x="133" y="29" text-anchor="middle" fill="#dcfce7" font-size="12" font-weight="bold" class="t">③ Safari表示 &amp; Core2を通常画面へ</text>
+    <!-- Mini iPhone -->
+    <rect x="68" y="48" width="130" height="176" rx="14" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+    <rect x="75" y="58" width="116" height="156" rx="8" fill="#111827"/>
+    <text x="82" y="71" fill="#60a5fa" font-size="8.5" font-weight="bold" class="t">Miso/Gochu/Douban Web</text>
+    <rect x="81" y="77" width="104" height="62" rx="4" fill="#000" stroke="#374151"/>
+    <text x="86" y="92" fill="#4ade80" font-size="8" class="m">10 ?"HELLO"</text>
+    <text x="86" y="105" fill="#e5e7eb" font-size="8" class="m">OK</text>
+    <rect x="81" y="144" width="80" height="16" rx="3" fill="#1f2937" stroke="#4b5563"/>
+    <rect x="165" y="144" width="20" height="16" rx="3" fill="#2563eb"/>
+    <text x="175" y="155" text-anchor="middle" fill="#fff" font-size="8" class="t">↵</text>
+    <rect x="81" y="165" width="32" height="14" rx="3" fill="#059669"/><text x="97" y="175" text-anchor="middle" fill="#fff" font-size="7.5" class="t">RUN</text>
+    <rect x="116" y="165" width="33" height="14" rx="3" fill="#374151"/><text x="132" y="175" text-anchor="middle" fill="#fff" font-size="7.5" class="t">TAB</text>
+    <rect x="152" y="165" width="33" height="14" rx="3" fill="#dc2626"/><text x="168" y="175" text-anchor="middle" fill="#fff" font-size="7.5" class="t">ESC</text>
+    <rect x="81" y="184" width="104" height="22" rx="4" fill="#334155"/>
+    <text x="133" y="198" text-anchor="middle" fill="#cbd5e1" font-size="8" class="t">スマホキーボードで入力</text>
+
+    <text x="133" y="246" text-anchor="middle" fill="#86efac" font-size="11.5" font-weight="bold" class="t">Core2 の BtnA をもう一度短押し</text>
+    <text x="133" y="264" text-anchor="middle" fill="#cbd5e1" font-size="10.5" class="t">→ BASICの通常画面に戻ります</text>
+    <rect x="20" y="278" width="226" height="34" rx="6" fill="#78350f" stroke="#fbbf24" stroke-width="1"/>
+    <text x="133" y="293" text-anchor="middle" fill="#fef3c7" font-size="9.5" class="t">注意：SoftAP接続中はiPhoneがネットに出られ</text>
+    <text x="133" y="306" text-anchor="middle" fill="#fef3c7" font-size="9.5" class="t">ません（ローカル通信専用）</text>
+  </g>
+</svg>
