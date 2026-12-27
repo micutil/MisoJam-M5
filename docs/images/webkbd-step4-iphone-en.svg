@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .m { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <rect width="900" height="460" rx="16" fill="#0f172a"/>
+  <text x="450" y="34" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="bold" class="t">STEP 4: Web Keyboard View &amp; Controls on iPhone Safari</text>
+
+  <!-- Center-Left: iPhone Realistic Mockup -->
+  <g transform="translate(50,52)">
+    <rect x="0" y="0" width="276" height="388" rx="28" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+    <rect x="98" y="10" width="80" height="14" rx="7" fill="#020617"/>
+    <rect x="14" y="30" width="248" height="22" rx="6" fill="#334155"/>
+    <text x="138" y="45" text-anchor="middle" fill="#e2e8f0" font-size="10.5" class="m">micjack.local</text>
+
+    <!-- Web App Screen -->
+    <rect x="14" y="56" width="248" height="316" rx="10" fill="#111827"/>
+    <text x="22" y="75" fill="#60a5fa" font-size="10.5" font-weight="bold" class="t">IJM5Stack Web</text>
+    <rect x="142" y="63" width="26" height="16" rx="3" fill="#374151"/><text x="155" y="74" text-anchor="middle" fill="#fff" font-size="8" class="t">DOT</text>
+    <rect x="171" y="63" width="38" height="16" rx="3" fill="#059669"/><text x="190" y="74" text-anchor="middle" fill="#fff" font-size="8" class="t">Live:ON</text>
+    <rect x="212" y="63" width="44" height="16" rx="3" fill="#2563eb"/><text x="234" y="74" text-anchor="middle" fill="#fff" font-size="7.5" class="t">Virtual KB</text>
+
+    <!-- Live Mirror Screen -->
+    <rect x="20" y="84" width="236" height="148" rx="6" fill="#000000" stroke="#374151" stroke-width="1.5"/>
+    <text x="28" y="102" fill="#4ade80" font-size="11" class="m">10 CLS:?"HELLO WORLD"</text>
+    <text x="28" y="120" fill="#4ade80" font-size="11" class="m">20 ?"こんにちは / 你好"</text>
+    <text x="28" y="138" fill="#e5e7eb" font-size="11" class="m">OK</text>
+    <rect x="28" y="146" width="7" height="12" fill="#4ade80"/>
+
+    <!-- Input Box -->
+    <rect x="20" y="238" width="204" height="26" rx="6" fill="#1f2937" stroke="#4b5563"/>
+    <text x="28" y="255" fill="#9ca3af" font-size="10.5" class="m">Type here (Live)...</text>
+    <rect x="228" y="238" width="28" height="26" rx="6" fill="#2563eb"/>
+    <text x="242" y="255" text-anchor="middle" fill="#fff" font-size="12" class="t">↵</text>
+
+    <!-- Row 1 buttons -->
+    <rect x="20" y="270" width="37" height="24" rx="5" fill="#059669"/><text x="38" y="286" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold" class="t">RUN</text>
+    <rect x="60" y="270" width="37" height="24" rx="5" fill="#374151"/><text x="78" y="286" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold" class="t">LIST</text>
+    <rect x="100" y="270" width="35" height="24" rx="5" fill="#374151"/><text x="117" y="286" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold" class="t">CLS</text>
+    <rect x="138" y="270" width="46" height="24" rx="5" fill="#374151" stroke="#fbbf24" stroke-width="1"/><text x="161" y="286" text-anchor="middle" fill="#fde047" font-size="8.5" font-weight="bold" class="t">TAB/IME</text>
+    <rect x="187" y="270" width="34" height="24" rx="5" fill="#dc2626"/><text x="204" y="286" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold" class="t">ESC</text>
+    <rect x="224" y="270" width="32" height="24" rx="5" fill="#374151"/><text x="240" y="286" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold" class="t">BS</text>
+
+    <!-- Row 2 buttons -->
+    <rect x="20" y="300" width="27" height="24" rx="5" fill="#374151"/><text x="33" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">←</text>
+    <rect x="50" y="300" width="27" height="24" rx="5" fill="#374151"/><text x="63" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">↑</text>
+    <rect x="80" y="300" width="27" height="24" rx="5" fill="#374151"/><text x="93" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">↓</text>
+    <rect x="110" y="300" width="27" height="24" rx="5" fill="#374151"/><text x="123" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">→</text>
+    <rect x="140" y="300" width="27" height="24" rx="5" fill="#374151"/><text x="153" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">"</text>
+    <rect x="170" y="300" width="27" height="24" rx="5" fill="#374151"/><text x="183" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">:</text>
+    <rect x="200" y="300" width="27" height="24" rx="5" fill="#374151"/><text x="213" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">?</text>
+    <rect x="230" y="300" width="26" height="24" rx="5" fill="#374151"/><text x="243" y="316" text-anchor="middle" fill="#fff" font-size="11" class="t">↵</text>
+
+    <rect x="20" y="332" width="236" height="32" rx="6" fill="#1f2937"/>
+    <text x="138" y="352" text-anchor="middle" fill="#9ca3af" font-size="10" class="t">Tap input box to open iPhone keyboard</text>
+  </g>
+
+  <!-- Right: Callout Explanations -->
+  <g transform="translate(360,64)">
+    <rect x="0" y="0" width="500" height="78" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="16" y="24" fill="#38bdf8" font-size="13" font-weight="bold" class="t">1. Header Controls (DOT / Live:ON / Virtual KB)</text>
+    <text x="16" y="45" fill="#cbd5e1" font-size="11.5" class="t">• DOT/TXT: Toggle between pixel-accurate dot mirror and text view</text>
+    <text x="16" y="64" fill="#cbd5e1" font-size="11.5" class="t">• Live:ON: Send keystrokes immediately / Virtual KB: Gamepad &amp; full KB</text>
+
+    <rect x="0" y="92" width="500" height="78" rx="10" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="16" y="116" fill="#4ade80" font-size="13" font-weight="bold" class="t">2. Live Mirror Screen (Synced with Core2)</text>
+    <text x="16" y="137" fill="#cbd5e1" font-size="11.5" class="t">• Mirrors Core2's LCD in real time (ASCII, Kana, JP, Hangul, CN)</text>
+    <text x="16" y="156" fill="#cbd5e1" font-size="11.5" class="t">• Tap the black screen area to dismiss the iPhone software keyboard</text>
+
+    <rect x="0" y="184" width="500" height="90" rx="10" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+    <text x="16" y="208" fill="#d8b4fe" font-size="13" font-weight="bold" class="t">3. Direct UTF-8 Multilingual Input</text>
+    <text x="16" y="229" fill="#cbd5e1" font-size="11.5" class="t">• Use iPhone's native keyboard (EN / JP / KO / ZH) in the input box</text>
+    <text x="16" y="248" fill="#cbd5e1" font-size="11.5" class="t">• Converted text is sent as UTF-8 directly to your BASIC program</text>
+    <text x="16" y="266" fill="#94a3b8" font-size="10.5" class="t">  (e.g., 10 ?"HELLO" or 10 ?"こんにちは" directly from your phone)</text>
+
+    <rect x="0" y="288" width="500" height="90" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="16" y="312" fill="#fde047" font-size="13" font-weight="bold" class="t">4. One-Tap Buttons &amp; IME Toggle</text>
+    <text x="16" y="333" fill="#cbd5e1" font-size="11.5" class="t">• MisoJam / DoubanJam: TAB:OFF button toggles on-device IME</text>
+    <text x="16" y="352" fill="#cbd5e1" font-size="11.5" class="t">• GochuJam: IME:OFF cycles OFF → ROM (Romaja) → 2B (2-Beolsik)</text>
+    <text x="16" y="370" fill="#94a3b8" font-size="10.5" class="t">• Quick buttons: RUN / LIST / CLS / ESC (Stop) / Arrows / " : ?</text>
+  </g>
+</svg>
